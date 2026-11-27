@@ -21,7 +21,6 @@ ALTURA_DO_CHAO = 30
 TOPO_CHAO = ALTURA - ALTURA_DO_CHAO
 CHAO = ALTURA - TAMANHO_PERSONAGENS[1] - ALTURA_DO_CHAO
 TETO = ALTURA
-
 #funções
 def criar_plataforma(x, y, largura, altura):
     return pygame.Rect(x, y, largura, altura)
@@ -33,7 +32,7 @@ def criar_parede(x, y, largura, altura):
 
 plataformas = [
     criar_plataforma(500, CHAO - 40, 50, 5),
-    criar_plataforma(300,CHAO - 40, 100,5 )
+    criar_plataforma(250,CHAO - 40, 100,5 )
 ]
 
 plataformas_solidas = [
@@ -62,7 +61,12 @@ relogio = pygame.time.Clock()
 rodando = True
 
 #variaveis do jogo
-
+# bola
+bola_x = 400
+bola_y = 300
+raio_bola = 15
+chao_y = TOPO_CHAO
+#personagens
 personagem1_x , personagem1_y = 10 , CHAO
 personagem2_x , personagem2_y = 100 , CHAO
 velocidade1_y = 0
@@ -71,7 +75,7 @@ no_chao1 = True
 no_chao2 = True
 na_plataforma1 = False
 na_plataforma2 = False
-
+velocidade_bola = 3
 #loop do jogo
 
 while rodando:
@@ -140,13 +144,17 @@ while rodando:
                     personagem2_x = obstaculo.right
                 retangulo_personagem2.x = personagem2_x
 
-    
+   # bola
+    if bola_y + raio_bola < chao_y :
+        bola_y += velocidade_bola
+    else :
+        bola_y = chao_y - raio_bola # encosta no chão
+
     y_anterior1 = personagem1_y
     personagem1_y += velocidade1_y
     velocidade1_y += GRAVIDADE
     no_chao1 = False
     na_plataforma1 = False
-
     # personagem 2 
     y_anterior2 = personagem2_y
     personagem2_y += velocidade2_y
@@ -243,6 +251,8 @@ while rodando:
     pygame.draw.rect(tela,PRETO, (personagem1_x, personagem1_y, *TAMANHO_PERSONAGENS))
     pygame.draw.rect(tela,VERMELHO, (personagem2_x, personagem2_y, *TAMANHO_PERSONAGENS))
     pygame.draw.rect(tela, VERDE, (0, TOPO_CHAO, LARGURA, ALTURA_DO_CHAO))
+    pygame.draw.circle(tela,(255,255,255) , (bola_x , bola_y) , raio_bola)
+    pygame.draw.circle(tela, (0 , 0 , 0) , (bola_x , bola_y) , raio_bola , 2) #contorno
     for plataforma in plataformas:
         pygame.draw.rect(tela, PRETO, plataforma)
     for plataforma in plataformas_solidas:
