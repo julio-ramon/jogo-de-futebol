@@ -1,0 +1,6 @@
+26/11 
+.   perguntei a IA qual o comando no terminal 
+    para criar e ativar o ambiente virtual .venv,
+    para baixar o pygame. 
+    para criar usei python3 -m venv .venv
+    e para ativar usei source .venv/bin/activate
