@@ -1,0 +1,14 @@
+         DIARIO DE IA
+Dia : 26/11/2026
+   . refiz os principais sistemas para a movimentação dos nossos dois
+   personagens , além de sua identação do jogo como parte da interface gráfica;
+   com o auxilio da IA para analizar e prevenir erros no meu cógigo , aprendendo parte 
+   de alguns aspectos importantes da linguaggem "pygames".
+   aprendi : a pedir para que o sistema escreve a inteface com "pygames.draw";
+             a criar declarar as teclas de movimento "[pygame.k.rigth]"
+             
+Dia : 27/11/2026
+   . criei os códigos para indentação da bola na inteface gráfica do jogo para auxilio
+   com a identação do elemento sobre os aspectos da gravidade e inteface grafica do "pygames"
+    utlizei :"Pygames.draw.circle" e "bola_x e bola_y".
+   
