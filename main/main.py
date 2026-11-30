@@ -1,5 +1,5 @@
 import pygame
-
+from partida import colisao_personagens
 #tamanho da tela
 
 LARGURA , ALTURA = 1000, 700
@@ -13,7 +13,7 @@ VERMELHO = (100,0,0)
 
 #constantes do jogo
 FPS = 60
-GRAVIDADE = 0.45
+GRAVIDADE = 0.40
 VELOCIDADE_MOVIMENTO = 5
 TAMANHO_PERSONAGENS = (20 , 50)
 ALTURA_DO_PULO = -10
@@ -37,8 +37,8 @@ bola_y = 300
 raio_bola = 15
 chao_y = TOPO_CHAO
 #personagens
-personagem1_x , personagem1_y = 10 , CHAO
-personagem2_x , personagem2_y = LARGURA - 10 - TAMANHO_PERSONAGENS[0] , CHAO
+personagem1_x , personagem1_y = LARGURA - 10 - TAMANHO_PERSONAGENS[0] , CHAO
+personagem2_x , personagem2_y = 10 , CHAO
 velocidade1_y = 0
 velocidade2_y = 0
 velocidade_bola = 3
@@ -52,6 +52,11 @@ while rodando:
         #evento para fechar o jogo
         if evento.type == pygame.QUIT:
             rodando = False
+
+    x2_anterior = personagem2_x
+    x1_anterior = personagem1_x
+    y1_anterior = personagem1_y
+    y2_anterior = personagem2_y
 
     teclas = pygame.key.get_pressed()
 
@@ -80,16 +85,16 @@ while rodando:
    # bola
     if bola_y + raio_bola < chao_y :
         bola_y += velocidade_bola
+        velocidade_bola += GRAVIDADE
     else :
         bola_y = chao_y - raio_bola # encosta no chão
 
-    y_anterior1 = personagem1_y
     personagem1_y += velocidade1_y
     velocidade1_y += GRAVIDADE
     no_chao1 = False
     
     # personagem 2 
-    y_anterior2 = personagem2_y
+    
     personagem2_y += velocidade2_y
     velocidade2_y += GRAVIDADE
     no_chao2 = False
@@ -104,6 +109,15 @@ while rodando:
             personagem2_y = CHAO
             velocidade2_y = 0
             no_chao2 = True
+    
+
+    if (colisao_personagens(personagem1_x,personagem1_y,personagem2_x,personagem2_y, TAMANHO_PERSONAGENS)):
+            personagem1_x = x1_anterior
+            personagem2_x = x2_anterior
+            personagem2_y = y2_anterior
+            personagem1_y = y1_anterior
+        
+        
 
 
     pygame.draw.rect(tela,PRETO, (personagem1_x, personagem1_y, *TAMANHO_PERSONAGENS))
