@@ -1,5 +1,5 @@
 import pygame
-from partida import colisao_personagens_lateral , colisao_personagens_topo
+from partida import colisao_personagens_lateral , colisao_personagens_topo , colisão_bola
 #tamanho da tela
 
 LARGURA , ALTURA = 1000, 700
@@ -34,15 +34,15 @@ rodando = True
 # bola
 bola_x = LARGURA / 2
 bola_y = 300
-
-chao_y = TOPO_CHAO
+quiques = 2
 #personagens
 personagem1_x , personagem1_y = LARGURA - 10 - TAMANHO_PERSONAGENS[0] , CHAO
 personagem2_x , personagem2_y = 10 , CHAO
 #velocidades
 velocidade1_y = 0
 velocidade2_y = 0
-velocidade_bola = 1
+velocidade_bola_y = 1.3
+velocidade_bola_x = 4
 no_chao1 = True
 no_chao2 = True
 #loop do jogo
@@ -86,12 +86,18 @@ while rodando:
     personagem2_x += movimento2_x
 
    # bola
-    if bola_y + raio_bola < chao_y :
-        bola_y += velocidade_bola
-        velocidade_bola += GRAVIDADE
-    else :
-        bola_y = chao_y - raio_bola # encosta no chão
+    bola_y += velocidade_bola_y
+    velocidade_bola_y += GRAVIDADE
 
+    bola_x += velocidade_bola_x
+    velocidade_bola_x = velocidade_bola_x * 0.7777
+
+    if bola_y + raio_bola >= TOPO_CHAO:
+        bola_y = TOPO_CHAO - raio_bola 
+        if quiques > 0:
+            velocidade_bola_y = -velocidade_bola_y * 0.67
+            quiques -= 1
+        
     personagem1_y += velocidade1_y
     velocidade1_y += GRAVIDADE
     no_chao1 = False
@@ -116,8 +122,7 @@ while rodando:
 
     y1, y2 = colisao_personagens_topo(
         personagem1_x, personagem1_y, personagem2_x, personagem2_y,
-        y1_anterior, y2_anterior, TAMANHO_PERSONAGENS
-    )
+        y1_anterior, y2_anterior, TAMANHO_PERSONAGENS)
 
     if y1 != personagem1_y:
         personagem1_y = y1
@@ -131,17 +136,18 @@ while rodando:
 
     personagem1_x, personagem2_x = colisao_personagens_lateral(
         personagem1_x, personagem1_y, personagem2_x, personagem2_y,
-        x1_anterior, x2_anterior, TAMANHO_PERSONAGENS
-    )
-    
+        x1_anterior, x2_anterior, TAMANHO_PERSONAGENS)
 
-
+    velocidade_bola_x += colisão_bola(personagem1_x,personagem1_y,
+                    personagem2_x,personagem2_y, 
+                    x1_anterior, x2_anterior, TAMANHO_PERSONAGENS,
+                    raio_bola, bola_x , bola_y,)
 
     pygame.draw.rect(tela,PRETO, (personagem1_x, personagem1_y, *TAMANHO_PERSONAGENS))
     pygame.draw.rect(tela,VERMELHO, (personagem2_x, personagem2_y, *TAMANHO_PERSONAGENS))
     pygame.draw.rect(tela, VERDE, (0, TOPO_CHAO, LARGURA, ALTURA_DO_CHAO))
-    pygame.draw.circle(tela,(255,255,255) , (int(bola_x), int(bola_y)) , raio_bola)
-    pygame.draw.circle(tela, (0 , 0 , 0) , (int(bola_x), int(bola_y)) , raio_bola , 2) #contorno
+    pygame.draw.circle(tela,(255,255,255) , (bola_x, bola_y) , raio_bola)
+    pygame.draw.circle(tela, (0 , 0 , 0) , (bola_x, bola_y) , raio_bola , 2) #contorno
     pygame.display.update()
 pygame.quit()
 
