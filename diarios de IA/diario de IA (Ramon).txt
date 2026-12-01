@@ -4,3 +4,7 @@
     para baixar o pygame. 
     para criar usei python3 -m venv .venv
     e para ativar usei source .venv/bin/activate
+
+01/12
+. usei a IA para descobrir a lógica de sobreposição horizontal dos personagens
+     
