@@ -32,25 +32,31 @@ def colisao_personagens_topo(x1, y1, x2, y2, y1_anterior, y2_anterior, tamanho_p
 
     return y1, y2
 
-def colisão_bola(x1, y1, x2, y2,x1_a, x2_a,tamanho, raio, bx, by , velocidade_x, velocidade_y):
+def colisão_bola(x1, y1, x2, y2, x1_anterior, x2_anterior, tamanho, raio,
+                 bx, by, bx_anterior, by_anterior, velocidade_x, velocidade_y,quiques ):
     personagem1 = pygame.Rect(x1, y1, *tamanho)
     personagem2 = pygame.Rect(x2, y2, *tamanho)
-    bola = pygame.Rect(bx - raio ,by - raio ,raio * 2,raio * 2)
+    bola = pygame.Rect(bx - raio, by - raio, raio * 2, raio * 2)
 
-   
+
     if personagem1.colliderect(bola) and x1 <= bola.left:
-        return 8, -8
-
-    if personagem1.colliderect(bola) and x1_a >= bola.right:
-        return -8, -8
-
+        return 8, -8, 3
+    if personagem1.colliderect(bola) and x1_anterior >= bola.right:
+        return -8, -8, 3
     if personagem2.colliderect(bola) and x2 <= bola.left:
-        return 8, -8
+        return 8, -8, 3
+    if personagem2.colliderect(bola) and x2_anterior >= bola.right:
+        return -8, -8, 3
 
-    if personagem2.colliderect(bola) and x2_a >= bola.right:
-        return -8, -8
+    # Verificação extra apenas para a bola que atravessa o personagem entre frames.
+    caminho_bola = (bx_anterior, by_anterior), (bx, by)
+    for personagem in (personagem1, personagem2):
+        area_colisao = personagem.inflate(raio * 2, raio * 2)
+        if area_colisao.clipline(*caminho_bola):
+            direcao = -1 if bx_anterior < personagem.centerx else 1
+            return direcao * 8, -8, 3
 
-    return velocidade_x , velocidade_y
+    return velocidade_x, velocidade_y, quiques 
 
 def colisao_paredes(x1, y1, x2, y2, x1_anterior, x2_anterior,
                     tamanho,raio, bx , by , velocidade_x, velocidade_y, largura_tela, altura_tela):
@@ -58,19 +64,20 @@ def colisao_paredes(x1, y1, x2, y2, x1_anterior, x2_anterior,
     personagem1 = pygame.Rect(x1, y1, *tamanho)
     personagem2 = pygame.Rect(x2, y2, *tamanho)
     bola = pygame.Rect(bx - raio, by - raio, raio * 2, raio * 2)
-    parede_esquerda = pygame.Rect(0, 0, 1, altura_tela)
+    parede_esquerda = pygame.Rect(-1, 0, 1, altura_tela)
     parede_direita = pygame.Rect(largura_tela - 1, 0, 1, altura_tela)
-    teto = pygame.Rect(0, 0, largura_tela, 1)
 
-    if personagem1.colliderect(parede_esquerda) or personagem1.right > largura_tela:
+
+    if personagem1.colliderect(parede_esquerda) or personagem1.colliderect(parede_direita):
         x1 = x1_anterior
-    if personagem2.colliderect(parede_esquerda) or personagem2.right > largura_tela:
+    if personagem2.colliderect(parede_esquerda) or personagem2.colliderect(parede_direita):
         x2 = x2_anterior
 
-    if bola.left <= 0:
+    if bola.colliderect(parede_esquerda):
         bx = raio
         velocidade_x = velocidade_x
-    elif bola.right >= largura_tela:
+
+    elif bola.colliderect(parede_direita):
         bx = largura_tela - raio
         velocidade_x = -velocidade_x
 
