@@ -60,8 +60,8 @@ while rodando:
         if evento.type == pygame.QUIT:
             rodando = False
 
-    if estado == "menu":
-    elif estado == "partida":
+    
+    if estado == "partida":
         x2_anterior = personagem2_x
         x1_anterior = personagem1_x
         y1_anterior = personagem1_y

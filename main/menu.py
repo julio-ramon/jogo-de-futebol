@@ -1,3 +1,9 @@
 import pygame
 pygame.init()
-print("pygame ta prestando ?")
+largura_menu=0
+#cores 
+azul=(0, 0, 139)
+vermelho=(139, 0, 0)
+preto=(0,0,0)
+def menu(tela, largura, altura, largura_menu,altura_menu):
+    pygame.draw(tela,azul(largura/2-largura_menu/2, altura/2-altura_menu))
