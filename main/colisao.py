@@ -1,6 +1,5 @@
 import pygame
 
-#colisões
 def colisao_personagens_lateral(x1, y1, x2, y2, x1_anterior, x2_anterior, tamanho_personagens):
 
     personagem1 = pygame.Rect(x1, y1, *tamanho_personagens)
@@ -37,24 +36,29 @@ def colisão_bola(x1, y1, x2, y2, x1_anterior, x2_anterior, tamanho, raio,
     personagem1 = pygame.Rect(x1, y1, *tamanho)
     personagem2 = pygame.Rect(x2, y2, *tamanho)
     bola = pygame.Rect(bx - raio, by - raio, raio * 2, raio * 2)
-
+    caminho_bola = (bx_anterior, by_anterior), (bx, by)
 
     if personagem1.colliderect(bola) and x1 <= bola.left:
-        return 8, -8, 3
+        return 10, -9.3, 3
     if personagem1.colliderect(bola) and x1_anterior >= bola.right:
-        return -8, -8, 3
+        return -10, -9.3, 3
     if personagem2.colliderect(bola) and x2 <= bola.left:
-        return 8, -8, 3
+        return 10, -9.3, 3
     if personagem2.colliderect(bola) and x2_anterior >= bola.right:
-        return -8, -8, 3
+        return -10, -9.3, 3
 
-    # Verificação extra apenas para a bola que atravessa o personagem entre frames.
-    caminho_bola = (bx_anterior, by_anterior), (bx, by)
-    for personagem in (personagem1, personagem2):
-        area_colisao = personagem.inflate(raio * 2, raio * 2)
-        if area_colisao.clipline(*caminho_bola):
-            direcao = -1 if bx_anterior < personagem.centerx else 1
-            return direcao * 8, -8, 3
+
+    area_colisao1 = personagem1.inflate(raio * 2, raio * 2)
+    if area_colisao1.clipline(*caminho_bola):
+        if bx_anterior < personagem1.centerx:
+            return -10, -9.3, 3
+        return 10, -9.3, 3
+
+    area_colisao2 = personagem2.inflate(raio * 2, raio * 2)
+    if area_colisao2.clipline(*caminho_bola):
+        if bx_anterior < personagem2.centerx:
+            return -10, -9.3, 3
+        return 10, -9.3, 3
 
     return velocidade_x, velocidade_y, quiques 
 
