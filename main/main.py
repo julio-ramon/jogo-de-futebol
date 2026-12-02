@@ -1,8 +1,13 @@
 import pygame
 from colisao import colisao_personagens_lateral , colisao_personagens_topo , colisão_bola, colisao_paredes
+from menu import menu
 #tamanho da tela
 
-LARGURA , ALTURA = 1000, 700
+LARGURA = 1000
+ALTURA = 700
+
+#menu
+
 
 #cores 
 
@@ -60,8 +65,9 @@ while rodando:
         if evento.type == pygame.QUIT:
             rodando = False
 
-    
-    if estado == "partida":
+    if estado == "menu":
+        menu(tela, LARGURA, ALTURA, 700, 500)
+    elif estado == "partida":
         x2_anterior = personagem2_x
         x1_anterior = personagem1_x
         y1_anterior = personagem1_y
