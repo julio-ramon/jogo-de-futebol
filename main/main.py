@@ -1,5 +1,5 @@
 import pygame
-from partida import colisao_personagens_lateral , colisao_personagens_topo , colisão_bola
+from partida import colisao_personagens_lateral , colisao_personagens_topo , colisão_bola, colisao_paredes
 #tamanho da tela
 
 LARGURA , ALTURA = 1000, 700
@@ -90,7 +90,8 @@ while rodando:
     velocidade_bola_y += GRAVIDADE
 
     bola_x += velocidade_bola_x
-    velocidade_bola_x = velocidade_bola_x * 0.7777
+    # Atrito leve para a bola continuar avançando depois do chute.
+    velocidade_bola_x *= 0.98
 
     if bola_y + raio_bola >= TOPO_CHAO:
         bola_y = TOPO_CHAO - raio_bola 
@@ -134,14 +135,20 @@ while rodando:
         velocidade2_y = 0
         no_chao2 = True
 
+    (personagem1_x, personagem2_x, bola_x, bola_y,
+     velocidade_bola_x, velocidade_bola_y) = colisao_paredes(
+        personagem1_x, personagem1_y, personagem2_x, personagem2_y,
+        x1_anterior, x2_anterior, TAMANHO_PERSONAGENS, raio_bola,
+        bola_x, bola_y, velocidade_bola_x, velocidade_bola_y, LARGURA, ALTURA)
+
     personagem1_x, personagem2_x = colisao_personagens_lateral(
         personagem1_x, personagem1_y, personagem2_x, personagem2_y,
         x1_anterior, x2_anterior, TAMANHO_PERSONAGENS)
 
-    velocidade_bola_x += colisão_bola(personagem1_x,personagem1_y,
+    velocidade_bola_x, velocidade_bola_y = colisão_bola(personagem1_x,personagem1_y,
                     personagem2_x,personagem2_y, 
                     x1_anterior, x2_anterior, TAMANHO_PERSONAGENS,
-                    raio_bola, bola_x , bola_y,)
+                    raio_bola, bola_x , bola_y,velocidade_bola_x, velocidade_bola_y)
 
     pygame.draw.rect(tela,PRETO, (personagem1_x, personagem1_y, *TAMANHO_PERSONAGENS))
     pygame.draw.rect(tela,VERMELHO, (personagem2_x, personagem2_y, *TAMANHO_PERSONAGENS))
