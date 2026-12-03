@@ -12,6 +12,9 @@
 . na colisão com a bola ocorria um bug quando 
 a bola passava pelo personagen entre os frames
 para resolver pedi ajuda da IA, ela me passou uma logica que utiliza os 
-metodos inflate para aumentar a colisão do personagen de acordo com o raio da bola, 
-e clipline para comparar pontos, a posição anterior da bola  e a posição atual
+metodos inflate para aumentar a colisão do personagen somando com o tamanho da bola, 
+e clipline para comparar pontos, a posição anterior da bola  e a posição atual, e saber 
+se essa linha está dentro da area de colisão dos personagen com a bola  
 
+. com uso de IA, descobri que se utilizo int() em um valor boleano ele retorns 0 se for false, e 1 se for true,
+ utilizei para fazer a movimentação dos personagens mais compacta

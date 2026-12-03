@@ -1,6 +1,6 @@
 import pygame
 
-def colisao_personagens_lateral(x1, y1, x2, y2, x1_anterior, x2_anterior, tamanho_personagens):
+def personagens_lateral(x1, y1, x2, y2, x1_anterior, x2_anterior, tamanho_personagens):
 
     personagem1 = pygame.Rect(x1, y1, *tamanho_personagens)
     personagem2 = pygame.Rect(x2, y2, *tamanho_personagens)
@@ -11,7 +11,7 @@ def colisao_personagens_lateral(x1, y1, x2, y2, x1_anterior, x2_anterior, tamanh
     return x1, x2
 
 
-def colisao_personagens_topo(x1, y1, x2, y2, y1_anterior, y2_anterior, tamanho_personagens):
+def personagens_topo(x1, y1, x2, y2, y1_anterior, y2_anterior, tamanho_personagens):
 
     sobrepoe = x1 < x2 + tamanho_personagens[0] and x1 + tamanho_personagens[0] > x2
 
@@ -31,7 +31,7 @@ def colisao_personagens_topo(x1, y1, x2, y2, y1_anterior, y2_anterior, tamanho_p
 
     return y1, y2
 
-def colisão_bola(x1, y1, x2, y2, x1_anterior, x2_anterior, tamanho, raio,
+def bola(x1, y1, x2, y2, x1_anterior, x2_anterior, tamanho, raio,
                  bx, by, bx_anterior, by_anterior, velocidade_x, velocidade_y,quiques ):
     personagem1 = pygame.Rect(x1, y1, *tamanho)
     personagem2 = pygame.Rect(x2, y2, *tamanho)
@@ -62,7 +62,14 @@ def colisão_bola(x1, y1, x2, y2, x1_anterior, x2_anterior, tamanho, raio,
 
     return velocidade_x, velocidade_y, quiques 
 
-def colisao_paredes(x1, y1, x2, y2, x1_anterior, x2_anterior,
+def bola_chao(by,raio,TOPO_CHAO, quiques, velocidade_bola_y):
+        if by + raio >= TOPO_CHAO:
+            by = TOPO_CHAO - raio
+            if quiques > 0:
+                velocidade_bola_y = -velocidade_bola_y * 0.67
+                quiques -= 1
+        return velocidade_bola_y , quiques , by
+def paredes(x1, y1, x2, y2, x1_anterior, x2_anterior,
                     tamanho,raio, bx , by , velocidade_x, velocidade_y, largura_tela, altura_tela):
 
     personagem1 = pygame.Rect(x1, y1, *tamanho)

@@ -1,6 +1,7 @@
 import pygame
-from colisao import colisao_personagens_lateral , colisao_personagens_topo , colisão_bola, colisao_paredes
-from menu import menu
+import colisao 
+import menu
+import movimentacao
 #tamanho da tela
 
 LARGURA = 1000
@@ -47,11 +48,11 @@ personagem2_x , personagem2_y = 10 , CHAO
 velocidade1_y = 0
 velocidade2_y = 0
 velocidade_bola_y = 1.3
-velocidade_bola_x = 4
+velocidade_bola_x = 0
 no_chao1 = True
 no_chao2 = True
 #jogo
-estado = "menu"
+estado = "partida"
 TEMPO_DE_JOGO = 180000
 
 #loop do jogo
@@ -66,38 +67,28 @@ while rodando:
             rodando = False
 
     if estado == "menu":
-        menu(tela, LARGURA, ALTURA, 700, 500)
+        menu.menu(tela, LARGURA, ALTURA, 700, 500)
     elif estado == "partida":
-        x2_anterior = personagem2_x
-        x1_anterior = personagem1_x
-        y1_anterior = personagem1_y
-        y2_anterior = personagem2_y
 
+        x2_anterior,y2_anterior  = personagem2_x, personagem2_y
+        x1_anterior, y1_anterior = personagem1_x, personagem1_y
+         
+        bola_x_anterior, bola_y_anterior = bola_x, bola_y
+
+        #detector de teclas
         teclas = pygame.key.get_pressed()
 
-        #movimento personagem 1
-        if teclas[pygame.K_UP]:
-            if no_chao1:
-                velocidade1_y = ALTURA_DO_PULO
-                no_chao1 = False
-
-        movimento1_x = (
-            int(teclas[pygame.K_RIGHT]) - int(teclas[pygame.K_LEFT])
-        ) * VELOCIDADE_MOVIMENTO
+        # movimento personagem 1
+        velocidade1_y, no_chao1 = movimentacao.pulo_p1(teclas, velocidade1_y, no_chao1, ALTURA_DO_PULO)
+        movimento1_x = movimentacao.movimento_p1(teclas, VELOCIDADE_MOVIMENTO)
         personagem1_x += movimento1_x
 
-        #movimento personagem 2 
-        if teclas[pygame.K_w] :
-            if no_chao2 :
-                velocidade2_y = ALTURA_DO_PULO
-                no_chao2 = False
-
-        movimento2_x = (
-            int(teclas[pygame.K_d]) - int(teclas[pygame.K_a])
-        ) * VELOCIDADE_MOVIMENTO
+        # movimento personagem 2
+        velocidade2_y, no_chao2 = movimentacao.pulo_p2(teclas, velocidade2_y, no_chao2, ALTURA_DO_PULO)
+        movimento2_x = movimentacao.movimento_p2(teclas, VELOCIDADE_MOVIMENTO)
         personagem2_x += movimento2_x
 
-        bola_x_anterior, bola_y_anterior = bola_x, bola_y
+        
 
         # bola
         bola_y += velocidade_bola_y
@@ -107,11 +98,7 @@ while rodando:
         
         velocidade_bola_x *= 0.98
 
-        if bola_y + raio_bola >= TOPO_CHAO:
-            bola_y = TOPO_CHAO - raio_bola 
-            if quiques > 0:
-                velocidade_bola_y = -velocidade_bola_y * 0.67
-                quiques -= 1
+        velocidade_bola_y , quiques , bola_y = colisao.bola_chao(bola_y, raio_bola, TOPO_CHAO, quiques, velocidade_bola_y)
             
         personagem1_y += velocidade1_y
         velocidade1_y += GRAVIDADE
@@ -136,7 +123,7 @@ while rodando:
                 no_chao2 = True
         
 
-        y1, y2 = colisao_personagens_topo(
+        y1, y2 = colisao.personagens_topo(
             personagem1_x, personagem1_y, personagem2_x, personagem2_y,
             y1_anterior, y2_anterior, TAMANHO_PERSONAGENS)
 
@@ -151,16 +138,16 @@ while rodando:
             no_chao2 = True
 
         (personagem1_x, personagem2_x, bola_x, bola_y,
-        velocidade_bola_x, velocidade_bola_y) = colisao_paredes(
+        velocidade_bola_x, velocidade_bola_y) = colisao.paredes(
             personagem1_x, personagem1_y, personagem2_x, personagem2_y,
             x1_anterior, x2_anterior, TAMANHO_PERSONAGENS, raio_bola,
             bola_x, bola_y, velocidade_bola_x, velocidade_bola_y, LARGURA, ALTURA)
 
-        personagem1_x, personagem2_x = colisao_personagens_lateral(
+        personagem1_x, personagem2_x = colisao.personagens_lateral(
             personagem1_x, personagem1_y, personagem2_x, personagem2_y,
             x1_anterior, x2_anterior, TAMANHO_PERSONAGENS)
 
-        velocidade_bola_x, velocidade_bola_y,quiques = colisão_bola(personagem1_x,personagem1_y,
+        velocidade_bola_x, velocidade_bola_y,quiques = colisao.bola(personagem1_x,personagem1_y,
                         personagem2_x,personagem2_y, 
                         x1_anterior, x2_anterior, TAMANHO_PERSONAGENS,
                         raio_bola, bola_x, bola_y, bola_x_anterior, bola_y_anterior,

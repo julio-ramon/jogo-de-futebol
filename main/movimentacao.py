@@ -1,24 +1,21 @@
 import pygame
-#personagem 1 :
-def pulo_p1(teclas,velocidade1_y,no_chao1,ALTURA_DO_PULO) :
-    if teclas[pygame.K_UP]:
-            if no_chao1:
-                velocidade1_y = ALTURA_DO_PULO
-                no_chao1 = False
-            return velocidade1_y
+# jogador 1
+def pulo_p1(teclas, velocidade_y, no_chao, altura_do_pulo):
+    if teclas[pygame.K_UP] and no_chao:
+        return altura_do_pulo, False
+    return velocidade_y, no_chao
 
-def movimento_p1(teclas ,  VELOCIDADE_MOVIMENTO , movimento1_x) :
-      movimento1_x = int(teclas[pygame.K_RIGHT]) - int(teclas[pygame.K_LEFT]) *  VELOCIDADE_MOVIMENTO
-      return movimento1_x
-        
-#personagem 2  :
-def pulo_p2(teclas, velocidade2_y , no_chao2 , ALTURA_DO_PULO) :
-     if teclas[pygame.K_w]:
-             if no_chao2:
-                 velocidade2_y = ALTURA_DO_PULO
-                 no_chao2 = False
-             return velocidade2_y
 
-def movimento_p2(teclas ,  VELOCIDADE_MOVIMENTO , movimento2_x) :
-      movimento2_x = int(teclas[pygame.K_RIGHT]) - int(teclas[pygame.K_LEFT]) *  VELOCIDADE_MOVIMENTO
-      return movimento2_x
+def movimento_p1(teclas, velocidade_movimento):
+    return (int(teclas[pygame.K_RIGHT]) - int(teclas[pygame.K_LEFT])) * velocidade_movimento
+
+
+# jogador 2
+def pulo_p2(teclas, velocidade_y, no_chao, altura_do_pulo):
+    if teclas[pygame.K_w] and no_chao:
+        return altura_do_pulo, False
+    return velocidade_y, no_chao
+
+
+def movimento_p2(teclas, velocidade_movimento):
+    return (int(teclas[pygame.K_d]) - int(teclas[pygame.K_a])) * velocidade_movimento
