@@ -31,31 +31,22 @@ def personagens_topo(x1, y1, x2, y2, y1_anterior, y2_anterior, tamanho_personage
 
     return y1, y2
 
-def bola(x1, y1, x2, y2, x1_anterior, x2_anterior, tamanho, raio,
-                 bx, by, bx_anterior, by_anterior, velocidade_x, velocidade_y,quiques ):
+def bola(x1, y1, x2, y2, tamanho, raio,
+        bx, by, bx_anterior, by_anterior, velocidade_x, velocidade_y,quiques ):
+        
     personagem1 = pygame.Rect(x1, y1, *tamanho)
     personagem2 = pygame.Rect(x2, y2, *tamanho)
-    bola = pygame.Rect(bx - raio, by - raio, raio * 2, raio * 2)
-    caminho_bola = (bx_anterior, by_anterior), (bx, by)
-
-    if personagem1.colliderect(bola) and x1 <= bola.left:
-        return 10, -9.3, 3
-    if personagem1.colliderect(bola) and x1_anterior >= bola.right:
-        return -10, -9.3, 3
-    if personagem2.colliderect(bola) and x2 <= bola.left:
-        return 10, -9.3, 3
-    if personagem2.colliderect(bola) and x2_anterior >= bola.right:
-        return -10, -9.3, 3
-
-
+    trajetoria_bola = (bx_anterior, by_anterior), (bx, by)
     area_colisao1 = personagem1.inflate(raio * 2, raio * 2)
-    if area_colisao1.clipline(*caminho_bola):
+
+    if area_colisao1.clipline(*trajetoria_bola):
         if bx_anterior < personagem1.centerx:
             return -10, -9.3, 3
+    
         return 10, -9.3, 3
 
     area_colisao2 = personagem2.inflate(raio * 2, raio * 2)
-    if area_colisao2.clipline(*caminho_bola):
+    if area_colisao2.clipline(*trajetoria_bola):
         if bx_anterior < personagem2.centerx:
             return -10, -9.3, 3
         return 10, -9.3, 3
@@ -70,7 +61,8 @@ def bola_chao(by,raio,TOPO_CHAO, quiques, velocidade_bola_y):
                 quiques -= 1
         return velocidade_bola_y , quiques , by
 def paredes(x1, y1, x2, y2, x1_anterior, x2_anterior,
-                    tamanho,raio, bx , by , velocidade_x, velocidade_y, largura_tela, altura_tela):
+                    tamanho, raio, bx, by, velocidade_x, velocidade_y,
+                    largura_tela, altura_tela):
 
     personagem1 = pygame.Rect(x1, y1, *tamanho)
     personagem2 = pygame.Rect(x2, y2, *tamanho)
@@ -86,16 +78,53 @@ def paredes(x1, y1, x2, y2, x1_anterior, x2_anterior,
 
     if bola.colliderect(parede_esquerda):
         bx = raio
-        velocidade_x = velocidade_x
+        velocidade_x = +velocidade_x
 
     elif bola.colliderect(parede_direita):
         bx = largura_tela - raio
         velocidade_x = -velocidade_x
 
-    if bola.top <= 0:
-        by = raio
-        velocidade_y = velocidade_y
 
     return x1, x2, bx, by, velocidade_x, velocidade_y
 
+def gol_marcado(bx, by, raio, gols):
+    bola = pygame.Rect(bx - raio, by - raio, raio * 2, raio * 2)
+    gol_esquerdo = gols[0].inflate(-10,-10)
+    gol_direito = gols[1].inflate(-10,-10)
 
+    if bola.colliderect(gol_direito):
+            return (True , "gol do jogador 2")
+    if bola.colliderect(gol_esquerdo):
+            return (True ,"gol do jogador 1")
+
+    return False, None
+
+def traves(gols, bx, by,bx_ velocidade_x, velocidade_y raio, tela ):
+    gol_esquerdo = gols[0]
+    gol_direito = gols[1]
+    espessura=8
+    travessao_esquerdo = pygame.Rect(
+        gol_esquerdo.left, gol_esquerdo.top, gol_esquerdo.width, espessura)
+    travessao_direito = pygame.Rect(
+        gol_direito.left, gol_direito.top, gol_direito.width, espessura)
+    frente_esquerda = pygame.Rect(
+        gol_esquerdo.left, gol_esquerdo.top, espessura, gol_esquerdo.height)
+    frente_direita = pygame.Rect(
+        gol_direito.right - espessura, gol_direito.top,
+        espessura, gol_direito.height)
+
+    pygame.draw.rect(tela, (255, 255, 255), travessao_esquerdo)
+    pygame.draw.rect(tela, (255, 255, 255), travessao_direito)
+    pygame.draw.rect(tela, (255, 255, 255), frente_esquerda)
+    pygame.draw.rect(tela, (255, 255, 255), frente_direita)
+
+    bola = pygame.Rect(bx - raio, by - raio, raio * 2, raio * 2)
+
+    if bola.colliderect(travessao_esquerdo):
+        velocidade_x = +velocidade_x
+        
+    elif bola.colliderect(travessao_direito):
+        bx = gol_direito.left - raio
+        velocidade_x = -max(abs(velocidade_x), 5)
+
+    return bx, velocidade_x
