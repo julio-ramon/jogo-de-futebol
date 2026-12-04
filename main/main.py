@@ -4,11 +4,12 @@ import menu
 import movimentacao
 #tamanho da tela
 
-LARGURA = 1000
+LARGURA = 1200
 ALTURA = 700
 
 #cores 
 
+AZUL_ESCURO = (0, 0 ,100)
 AZUL = (100, 149, 237)
 PRETO = (0 , 0 , 0)
 VERDE = (0 ,100, 0)
@@ -23,8 +24,8 @@ ALTURA_DO_PULO = -10
 ALTURA_DO_CHAO = 30
 TOPO_CHAO = ALTURA - ALTURA_DO_CHAO
 CHAO = ALTURA - TAMANHO_PERSONAGENS[1] - ALTURA_DO_CHAO
-LARGURA_GOL = 55
-ALTURA_GOL = 90
+LARGURA_GOL = 35
+ALTURA_GOL = 130
 GOLS = (pygame.Rect(0, TOPO_CHAO - ALTURA_GOL, LARGURA_GOL, ALTURA_GOL),
         pygame.Rect(LARGURA - LARGURA_GOL, TOPO_CHAO - ALTURA_GOL, LARGURA_GOL, ALTURA_GOL),)
 
@@ -108,8 +109,9 @@ while rodando:
 
         velocidade_bola_y , quiques , bola_y = colisao.bola_chao(bola_y, raio_bola, TOPO_CHAO, quiques, velocidade_bola_y)
 
-        bola_x, velocidade_bola_x = colisao.traves(
-            GOLS, bola_x, bola_y, bola_x_anterior, bola_y_anterior, velocidade_bola_x,velocidade_bola_y, raio_bola, tela)
+        (bola_x, bola_y, velocidade_bola_x, velocidade_bola_y) = colisao.traves(
+            GOLS, bola_x, bola_y, bola_x_anterior, bola_y_anterior,
+            velocidade_bola_x, velocidade_bola_y, raio_bola, tela)
 
         gol_marcado = colisao.gol_marcado(bola_x, bola_y, raio_bola, GOLS)
         if gol_marcado[0]:
@@ -175,7 +177,7 @@ while rodando:
                         raio_bola, bola_x, bola_y, bola_x_anterior, bola_y_anterior,
                         velocidade_bola_x, velocidade_bola_y, quiques)
 
-        pygame.draw.rect(tela,PRETO, (personagem1_x, personagem1_y, *TAMANHO_PERSONAGENS))
+        pygame.draw.rect(tela,AZUL_ESCURO, (personagem1_x, personagem1_y, *TAMANHO_PERSONAGENS))
         pygame.draw.rect(tela,VERMELHO, (personagem2_x, personagem2_y, *TAMANHO_PERSONAGENS))
     
         pygame.draw.circle(tela,(255,255,255) , (bola_x, bola_y) , raio_bola)
@@ -193,10 +195,8 @@ while rodando:
         tela.blit(texto_resultado, ((LARGURA - texto_resultado.get_width()) / 2, 
                                     (ALTURA - texto_resultado.get_height()) / 2))
     pygame.draw.rect(tela, VERDE, (0, TOPO_CHAO, LARGURA, ALTURA_DO_CHAO))
-    placar = fonte.render(f"{gols_p1}  -  {gols_p2}", True, PRETO)
+    placar = fonte.render(f"{gols_p2}  -  {gols_p1}", True, PRETO)
     posicao_placar = ((LARGURA - placar.get_width()) // 2, 40)
     tela.blit(placar, posicao_placar)
     pygame.display.update()
 pygame.quit()
-
-

@@ -99,18 +99,20 @@ def gol_marcado(bx, by, raio, gols):
 
     return False, None
 
-def traves(gols, bx, by,bx_ velocidade_x, velocidade_y raio, tela ):
+def traves(gols, bx, by, bx_anterior, by_anterior,
+           velocidade_x, velocidade_y, raio, tela):
+    espessura=8
     gol_esquerdo = gols[0]
     gol_direito = gols[1]
-    espessura=8
+
     travessao_esquerdo = pygame.Rect(
         gol_esquerdo.left, gol_esquerdo.top, gol_esquerdo.width, espessura)
     travessao_direito = pygame.Rect(
         gol_direito.left, gol_direito.top, gol_direito.width, espessura)
     frente_esquerda = pygame.Rect(
-        gol_esquerdo.left, gol_esquerdo.top, espessura, gol_esquerdo.height)
+        gol_esquerdo.right, gol_esquerdo.top, espessura, gol_esquerdo.height)
     frente_direita = pygame.Rect(
-        gol_direito.right - espessura, gol_direito.top,
+        gol_direito.left - espessura, gol_direito.top,
         espessura, gol_direito.height)
 
     pygame.draw.rect(tela, (255, 255, 255), travessao_esquerdo)
@@ -121,10 +123,16 @@ def traves(gols, bx, by,bx_ velocidade_x, velocidade_y raio, tela ):
     bola = pygame.Rect(bx - raio, by - raio, raio * 2, raio * 2)
 
     if bola.colliderect(travessao_esquerdo):
-        velocidade_x = +velocidade_x
-        
+        by = by_anterior
+        bx = bx_anterior
+        velocidade_y = -velocidade_y
+        if velocidade_x <= 0:
+            velocidade_x = 5
     elif bola.colliderect(travessao_direito):
-        bx = gol_direito.left - raio
-        velocidade_x = -max(abs(velocidade_x), 5)
+        by = by_anterior
+        bx = bx_anterior
+        velocidade_y = -velocidade_y
+        if velocidade_x >= 0:
+            velocidade_x = -5
 
-    return bx, velocidade_x
+    return bx, by, velocidade_x, velocidade_y
