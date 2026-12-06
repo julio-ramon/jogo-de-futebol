@@ -57,7 +57,7 @@ no_chao2 = True
 #jogo
 gols_p1 = 0
 gols_p2 = 0
-estado = "partida"
+estado = "menu"
 TEMPO_DE_JOGO = 120000
 inicio_partida = pygame.time.get_ticks()
 
@@ -73,7 +73,22 @@ while rodando:
             rodando = False
     
     if estado == "menu":
-        menu.menu(tela, LARGURA, ALTURA, 700, 500)
+        escolha = menu.menu(tela)
+        if escolha == "Jogar":
+            # Começa uma partida nova com os valores iniciais.
+            gols_p1 = 0
+            gols_p2 = 0
+            bola_x, bola_y = LARGURA / 2, 300
+            velocidade_bola_x, velocidade_bola_y = 0, 1.3
+            personagem1_x, personagem1_y = LARGURA - 10 - TAMANHO_PERSONAGENS[0], CHAO
+            personagem2_x, personagem2_y = 10, CHAO
+            velocidade1_y = velocidade2_y = 0
+            no_chao1 = no_chao2 = True
+            quiques = 2
+            inicio_partida = pygame.time.get_ticks()
+            estado = "partida"
+        elif escolha == "Sair":
+            rodando = False
     elif estado == "partida":
         tempo = pygame.time.get_ticks() - inicio_partida
         if tempo >= TEMPO_DE_JOGO:
