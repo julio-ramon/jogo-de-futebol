@@ -135,3 +135,4 @@ if __name__ == "__main__":
     escolha, jogador1, jogador2 = menu(tela)
     print(escolha, jogador1, jogador2)
     pygame.quit()
+    #igrnore this

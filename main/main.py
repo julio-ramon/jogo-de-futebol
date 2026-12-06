@@ -2,13 +2,13 @@ import pygame
 import colisao 
 import menu
 import movimentacao
-#tamanho da tela
 
+#tamanho da tela
 LARGURA = 1200
 ALTURA = 700
 
 #cores 
-
+BRANCO = (255 ,255 ,255)
 AZUL_ESCURO = (0, 0 ,100)
 AZUL = (100, 149, 237)
 PRETO = (0 , 0 , 0)
@@ -28,38 +28,18 @@ LARGURA_GOL = 35
 ALTURA_GOL = 130
 GOLS = (pygame.Rect(0, TOPO_CHAO - ALTURA_GOL, LARGURA_GOL, ALTURA_GOL),
         pygame.Rect(LARGURA - LARGURA_GOL, TOPO_CHAO - ALTURA_GOL, LARGURA_GOL, ALTURA_GOL),)
-
+TEMPO_DE_JOGO = 120 * 1000
 raio_bola = 15
 
-#inicialização 
+
 pygame.init() 
 tela = pygame.display.set_mode((LARGURA , ALTURA))
-pygame.display.set_caption("GEOMETRY FOOTBALL")
+pygame.display.set_caption("Futebol Geometrico")
 fonte = pygame.font.SysFont("Arial",36)
 relogio = pygame.time.Clock()
 rodando = True
+estado = "menu"
 
-#variaveis do jogo
-# bola
-bola_x = LARGURA / 2
-bola_y = 300
-quiques = 2
-#personagens
-personagem1_x , personagem1_y = LARGURA - 10 - TAMANHO_PERSONAGENS[0] , CHAO
-personagem2_x , personagem2_y = 10 , CHAO
-#velocidades
-velocidade1_y = 0
-velocidade2_y = 0
-velocidade_bola_y = 1.3
-velocidade_bola_x = 0
-no_chao1 = True
-no_chao2 = True
-#jogo
-gols_p1 = 0
-gols_p2 = 0
-estado = "partida"
-TEMPO_DE_JOGO = 120000
-inicio_partida = pygame.time.get_ticks()
 
 # loop do jogo
 
@@ -73,11 +53,40 @@ while rodando:
             rodando = False
     
     if estado == "menu":
-        menu.menu(tela, LARGURA, ALTURA, 700, 500)
+        escolha = menu.menu(tela)
+        if escolha == "Jogar":
+            #variaveis da partida
+
+            # bola
+            bola_x = LARGURA / 2
+            bola_y = 300
+            quiques = 2
+
+            #personagens
+            personagem1_x , personagem1_y = LARGURA - 10 - TAMANHO_PERSONAGENS[0] , CHAO
+            personagem2_x , personagem2_y = 10 , CHAO
+            no_chao1 = True
+            no_chao2 = True
+
+            #velocidades
+            velocidade1_y = 0
+            velocidade2_y = 0
+            velocidade_bola_y = 1.3
+            velocidade_bola_x = 0
+
+            #gols
+            gols_p1 = 0
+            gols_p2 = 0
+            inicio_do_jogo = pygame.time.get_ticks()
+
+            estado = "partida"
+        elif escolha == "Sair":
+            rodando = False
     elif estado == "partida":
-        tempo = pygame.time.get_ticks() - inicio_partida
+        tempo = pygame.time.get_ticks() - inicio_do_jogo
         if tempo >= TEMPO_DE_JOGO:
             estado = "mostrando resultados"
+            inicio_do_resultado = pygame.time.get_ticks()
 
     if estado == "partida":
 
@@ -104,15 +113,18 @@ while rodando:
         bola_y += velocidade_bola_y
         velocidade_bola_y += GRAVIDADE
         bola_x += velocidade_bola_x
-        
         velocidade_bola_x *= 0.98
 
-        velocidade_bola_y , quiques , bola_y = colisao.bola_chao(bola_y, raio_bola, TOPO_CHAO, quiques, velocidade_bola_y)
+        # colisão da bola com o chao
+        velocidade_bola_y , quiques , bola_y = colisao.bola_chao(bola_y, raio_bola, 
+                            TOPO_CHAO, quiques, velocidade_bola_y)
 
+        # colisão da bola com as traves
         (bola_x, bola_y, velocidade_bola_x, velocidade_bola_y) = colisao.traves(
             GOLS, bola_x, bola_y, bola_x_anterior, bola_y_anterior,
             velocidade_bola_x, velocidade_bola_y, raio_bola, tela)
 
+        # verifica se o gol foi marcado
         gol_marcado = colisao.gol_marcado(bola_x, bola_y, raio_bola, GOLS)
         if gol_marcado[0]:
             if gol_marcado[1] == "gol do jogador 1":
@@ -147,7 +159,7 @@ while rodando:
             velocidade2_y = 0
             no_chao2 = True
         
-
+        # colisão do topo dos personagens
         y1, y2 = colisao.personagens_topo(
             personagem1_x, personagem1_y, personagem2_x, personagem2_y,
             y1_anterior, y2_anterior, TAMANHO_PERSONAGENS)
@@ -162,26 +174,33 @@ while rodando:
             velocidade2_y = 0
             no_chao2 = True
 
+        # colisão dos personagens com as paredes
         (personagem1_x, personagem2_x, bola_x, bola_y,
         velocidade_bola_x, velocidade_bola_y) = colisao.paredes(
             personagem1_x, personagem1_y, personagem2_x, personagem2_y,
             x1_anterior, x2_anterior, TAMANHO_PERSONAGENS, raio_bola,
             bola_x, bola_y, velocidade_bola_x, velocidade_bola_y, LARGURA, ALTURA)
-
+        
+        # colisão lateral dos personagens
         personagem1_x, personagem2_x = colisao.personagens_lateral(
             personagem1_x, personagem1_y, personagem2_x, personagem2_y,
             x1_anterior, x2_anterior, TAMANHO_PERSONAGENS)
-
+        
+        # colisão dos personagens com a bola
         velocidade_bola_x, velocidade_bola_y,quiques = colisao.bola(personagem1_x,personagem1_y,
                         personagem2_x, personagem2_y, TAMANHO_PERSONAGENS,
                         raio_bola, bola_x, bola_y, bola_x_anterior, bola_y_anterior,
                         velocidade_bola_x, velocidade_bola_y, quiques)
-
+        
+        pygame.draw.rect(tela, VERDE, (0, TOPO_CHAO, LARGURA, ALTURA_DO_CHAO))
         pygame.draw.rect(tela,AZUL_ESCURO, (personagem1_x, personagem1_y, *TAMANHO_PERSONAGENS))
         pygame.draw.rect(tela,VERMELHO, (personagem2_x, personagem2_y, *TAMANHO_PERSONAGENS))
-    
-        pygame.draw.circle(tela,(255,255,255) , (bola_x, bola_y) , raio_bola)
-        pygame.draw.circle(tela, (0 , 0 , 0) , (bola_x, bola_y) , raio_bola , 2) #contorno
+        pygame.draw.circle(tela, BRANCO , (bola_x, bola_y) , raio_bola)
+        pygame.draw.circle(tela, PRETO , (bola_x, bola_y) , raio_bola , 2) #contorno
+        placar = fonte.render(f"{gols_p2}  -  {gols_p1}", True, PRETO)
+        posicao_placar = ((LARGURA - placar.get_width()) / 2, 40)
+        tela.blit(placar, posicao_placar)
+
     elif estado == "mostrando resultados":
         if gols_p1 > gols_p2:
             resultado = "Vitoria do jogador 1"
@@ -189,14 +208,15 @@ while rodando:
             resultado = "Vitoria do jogador 2"
         else:
             resultado = "Empate"
-        texto_resultado = fonte.render(
-            f"{resultado}  {gols_p1} x {gols_p2}", True, PRETO)
-        
+        texto_resultado = fonte.render(resultado,  True, PRETO)
         tela.blit(texto_resultado, ((LARGURA - texto_resultado.get_width()) / 2, 
                                     (ALTURA - texto_resultado.get_height()) / 2))
-    pygame.draw.rect(tela, VERDE, (0, TOPO_CHAO, LARGURA, ALTURA_DO_CHAO))
-    placar = fonte.render(f"{gols_p2}  -  {gols_p1}", True, PRETO)
-    posicao_placar = ((LARGURA - placar.get_width()) // 2, 40)
-    tela.blit(placar, posicao_placar)
+        if pygame.time.get_ticks() - inicio_do_resultado >= 5 * 1000:
+            estado = "menu"
+        
+        
+    
+    
     pygame.display.update()
+
 pygame.quit()

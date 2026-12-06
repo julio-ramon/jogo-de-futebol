@@ -38,6 +38,7 @@ def bola(x1, y1, x2, y2, tamanho, raio,
     personagem2 = pygame.Rect(x2, y2, *tamanho)
     trajetoria_bola = (bx_anterior, by_anterior), (bx, by)
     area_colisao1 = personagem1.inflate(raio * 2, raio * 2)
+    area_colisao2 = personagem2.inflate(raio * 2, raio * 2)
 
     if area_colisao1.clipline(*trajetoria_bola):
         if bx_anterior < personagem1.centerx:
@@ -45,7 +46,6 @@ def bola(x1, y1, x2, y2, tamanho, raio,
     
         return 10, -9.3, 3
 
-    area_colisao2 = personagem2.inflate(raio * 2, raio * 2)
     if area_colisao2.clipline(*trajetoria_bola):
         if bx_anterior < personagem2.centerx:
             return -10, -9.3, 3

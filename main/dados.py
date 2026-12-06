@@ -12,3 +12,4 @@ def carregar_jogador(arquivo):
 def salvar_jogador(arquivo, nome, gols, vitorias):
     with open(arquivo, "w", encoding="utf-8") as f:
         f.write(nome + "," + str(gols) + "," + str(vitorias) + "\n")
+#nao liga pra isso
