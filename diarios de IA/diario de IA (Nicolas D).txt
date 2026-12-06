@@ -1,5 +1,5 @@
 27/11
-.   Pedi ajuda da ia pra baixar o pygame
+.   Pedi ajuda da ia pra baixar o pygame.
 
 4/12
 .   Pedi para a IA me ajudad com a logica do menu, e como fazer
@@ -10,3 +10,7 @@
     e tambem pergunteie se tinha como o fazer o WASD controlar as opcoes do menu alem
     das setas. Perguntei se tinha como botar as palvras exatamente no centro dos botoes.
     Perguntei o porque do meu vscode nao estar dando commit.
+6/12
+.   Perguntei a IA como poderia fazer um input com o python para aparecer na tela,
+    e tambem perguntei como poderia fazer pra qaundo uma pessoa digitasse um mesmo nome estivesse
+    com seu progresso la salvo. E tambem pedi ajuda com o CSV.
