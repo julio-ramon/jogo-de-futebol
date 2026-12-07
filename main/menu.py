@@ -8,13 +8,7 @@ def menu(tela):
     relogio = pygame.time.Clock()
     arquivos = ["jogador1.csv", "jogador2.csv"]
     nomes = ["", ""]
-    nomes_salvos = ["", ""]
-    stats = [[0, 0], [0, 0]]
-    for i in range(2):
-        nome, gols, vitorias = dados.carregar_jogador(arquivos[i])
-        nomes[i] = nome
-        nomes_salvos[i] = nome
-        stats[i] = [gols, vitorias]
+    cadastros = [dados.carregar_jogadores(arquivo) for arquivo in arquivos]
     selecionada = 0
     caixas = [
         pygame.Rect(0, 0, 300, 50),
@@ -65,10 +59,7 @@ def menu(tela):
                     nome = nomes[i].strip()
                     if nome == "":
                         nome = "Jogador " + str(i + 1)
-                    if nome == nomes_salvos[i]:
-                        gols, vitorias = stats[i]
-                    else:
-                        gols, vitorias = 0, 0
+                    nome, gols, vitorias = dados.carregar_jogador(arquivos[i], nome)
                     jogadores.append([nome, gols, vitorias])
                 return "Jogar", jogadores[0], jogadores[1]
             if selecionada == 3:
@@ -99,10 +90,11 @@ def menu(tela):
             corpo.center = (caixa.centerx, 340)
             pygame.draw.rect(tela, cores_jogador[i], corpo, 5)
 
-            if nomes[i].strip() == nomes_salvos[i]:
-                gols, vitorias = stats[i]
-            else:
+            cadastro = cadastros[i].get(nomes[i].strip().casefold())
+            if cadastro is None:
                 gols, vitorias = 0, 0
+            else:
+                _, gols, vitorias = cadastro
             info = fonte_pequena.render("Gols: " + str(gols) + "   Vitórias: " + str(vitorias), True, (255, 255, 255))
             tela.blit(info, info.get_rect(center=(caixa.centerx, 440)))
         caixa = caixas[2]
