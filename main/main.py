@@ -2,6 +2,7 @@ import pygame
 import colisao 
 import menu
 import movimentacao
+import dados
 
 #tamanho da tela
 LARGURA = 1200
@@ -53,7 +54,7 @@ while rodando:
             rodando = False
     
     if estado == "menu":
-        escolha = menu.menu(tela)
+        escolha, dados_jogador1, dados_jogador2 = menu.menu(tela)
         if escolha == "Jogar":
             #variaveis da partida
 
@@ -85,6 +86,14 @@ while rodando:
     elif estado == "partida":
         tempo = pygame.time.get_ticks() - inicio_do_jogo
         if tempo >= TEMPO_DE_JOGO:
+            dados_jogador1[1] += gols_p2
+            dados_jogador2[1] += gols_p1
+            if gols_p1 > gols_p2:
+                dados_jogador2[2] += 1
+            elif gols_p2 > gols_p1:
+                dados_jogador1[2] += 1
+            dados.salvar_jogador("jogador1.csv", *dados_jogador1)
+            dados.salvar_jogador("jogador2.csv", *dados_jogador2)
             estado = "mostrando resultados"
             inicio_do_resultado = pygame.time.get_ticks()
 

@@ -69,7 +69,6 @@ def menu(tela):
                         gols, vitorias = stats[i]
                     else:
                         gols, vitorias = 0, 0
-                    dados.salvar_jogador(arquivos[i], nome, gols, vitorias)
                     jogadores.append([nome, gols, vitorias])
                 return "Jogar", jogadores[0], jogadores[1]
             if selecionada == 3:
