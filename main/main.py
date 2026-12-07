@@ -96,7 +96,13 @@ while rodando:
             dados.salvar_jogador("jogador2.csv", *dados_jogador2)
             estado = "mostrando resultados"
             inicio_do_resultado = pygame.time.get_ticks()
-
+        
+        tempo_restante = max(0, TEMPO_DE_JOGO - tempo)
+        segundos = tempo_restante // 1000
+        minutos = segundos // 60
+        segundos = segundos % 60
+        texto_tempo = fonte.render(f"{minutos:02}:{segundos:02}" , True,PRETO)
+        tela.blit(texto_tempo , texto_tempo.get_rect(center=(LARGURA//2 , 90)))
     if estado == "partida":
 
 
