@@ -12,3 +12,9 @@ Dia : 27/11/2026
    com a identação do elemento sobre os aspectos da gravidade e inteface grafica do "pygames"
     utlizei :"Pygames.draw.circle" e "bola_x e bola_y".
    
+Dia : 08/12/2026 
+   . criei os códigos para indentação do cronometro no jogo , para isto realizei o código 
+   para sua representação na interface gráfica , com a utilização das cachacteres de "blit"
+   e "get_rect" o que me permite desenhar na interface do jogo , além de eu consequir 
+   aplicar sua contagem definindo uma medida de tempo (2 minutos) e sua subtrção contínua 
+   pelo loop do código.
