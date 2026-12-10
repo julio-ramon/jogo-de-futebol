@@ -1,8 +1,8 @@
 def _ler_jogadores(arquivo):
     jogadores = {}
     try:
-        with open(arquivo, "r", encoding="utf-8") as f:
-            for linha in f:
+        with open(arquivo, "r", encoding="utf-8") as arq:
+            for linha in arq:
                 partes = linha.strip().split(",")
                 if len(partes) != 3:
                     continue
@@ -15,7 +15,7 @@ def _ler_jogadores(arquivo):
                 if nome:
                     jogadores[nome.casefold()] = (nome, gols, vitorias)
     except FileNotFoundError:
-        pass
+        pass 
     return jogadores
 
 
@@ -36,6 +36,6 @@ def salvar_jogador(arquivo, nome, gols, vitorias):
     jogadores = _ler_jogadores(arquivo)
     jogadores[nome.casefold()] = (nome, gols, vitorias)
 
-    with open(arquivo, "w", encoding="utf-8") as f:
+    with open(arquivo, "w", encoding="utf-8") as arq:
         for nome_salvo, gols_salvos, vitorias_salvas in jogadores.values():
-            f.write(f"{nome_salvo},{gols_salvos},{vitorias_salvas}\n")
+            arq.write(f"{nome_salvo},{gols_salvos},{vitorias_salvas}\n")

@@ -38,7 +38,9 @@ tela = pygame.display.set_mode((LARGURA , ALTURA))
 pygame.display.set_caption("Futebol Geometrico")
 fonte = pygame.font.SysFont("Arial",36)
 relogio = pygame.time.Clock()
+
 rodando = True
+
 estado = "menu"
 
 
@@ -81,11 +83,17 @@ while rodando:
             inicio_do_jogo = pygame.time.get_ticks()
 
             estado = "partida"
+
         elif escolha == "Sair":
+
             rodando = False
+
     elif estado == "partida":
+
         tempo = pygame.time.get_ticks() - inicio_do_jogo
+
         if tempo >= TEMPO_DE_JOGO:
+            # da pra transformar em função
             dados_jogador1[1] += gols_p2
             dados_jogador2[1] += gols_p1
             if gols_p1 > gols_p2:
@@ -94,6 +102,7 @@ while rodando:
                 dados_jogador1[2] += 1
             dados.salvar_jogador("jogador1.csv", *dados_jogador1)
             dados.salvar_jogador("jogador2.csv", *dados_jogador2)
+            # 
             estado = "mostrando resultados"
             inicio_do_resultado = pygame.time.get_ticks()
         
@@ -103,6 +112,7 @@ while rodando:
         segundos = segundos % 60
         texto_tempo = fonte.render(f"{minutos:02}:{segundos:02}" , True,PRETO)
         tela.blit(texto_tempo , texto_tempo.get_rect(center=(LARGURA//2 , 90)))
+
     if estado == "partida":
 
 
@@ -207,22 +217,32 @@ while rodando:
                         raio_bola, bola_x, bola_y, bola_x_anterior, bola_y_anterior,
                         velocidade_bola_x, velocidade_bola_y, quiques)
         
-        pygame.draw.rect(tela, VERDE, (0, TOPO_CHAO, LARGURA, ALTURA_DO_CHAO))
+    # da para transformar em função:
+
+        # desenhar personagens
+     
         pygame.draw.rect(tela,AZUL_ESCURO, (personagem1_x, personagem1_y, *TAMANHO_PERSONAGENS))
         pygame.draw.rect(tela,VERMELHO, (personagem2_x, personagem2_y, *TAMANHO_PERSONAGENS))
+        
+
+        # desenhar bola
         pygame.draw.circle(tela, BRANCO , (bola_x, bola_y) , raio_bola)
         pygame.draw.circle(tela, PRETO , (bola_x, bola_y) , raio_bola , 2) #contorno
+
+        # desenhar placar
         placar = fonte.render(f"{gols_p2}  -  {gols_p1}", True, PRETO)
         posicao_placar = ((LARGURA - placar.get_width()) / 2, 40)
         tela.blit(placar, posicao_placar)
+        pygame.draw.rect(tela, VERDE, (0, TOPO_CHAO, LARGURA, ALTURA_DO_CHAO))
 
     elif estado == "mostrando resultados":
         if gols_p1 > gols_p2:
-            resultado = "Vitoria do jogador 1"
+            resultado = f"Vitoria : {dados.carregar_jogador()}"
         elif gols_p2 > gols_p1:
             resultado = "Vitoria do jogador 2"
         else:
             resultado = "Empate"
+
         texto_resultado = fonte.render(resultado,  True, PRETO)
         tela.blit(texto_resultado, ((LARGURA - texto_resultado.get_width()) / 2, 
                                     (ALTURA - texto_resultado.get_height()) / 2))
