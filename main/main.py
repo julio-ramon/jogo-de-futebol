@@ -4,6 +4,7 @@ import menu
 import movimentacao
 import dados
 import desenhar
+
 from pathlib import Path
 
 pasta_dados = Path(__file__).parent / "dados"
@@ -33,7 +34,7 @@ LARGURA_GOL = 35
 ALTURA_GOL = 130
 GOLS = (pygame.Rect(0, TOPO_CHAO - ALTURA_GOL, LARGURA_GOL, ALTURA_GOL),
 pygame.Rect(LARGURA - LARGURA_GOL, TOPO_CHAO - ALTURA_GOL, LARGURA_GOL, ALTURA_GOL),)
-TEMPO_DE_JOGO = 50 * 1000
+TEMPO_DE_JOGO = 20 * 1000
 RAIO_BOLA= 15
 
 # variaveis de inicialização
@@ -99,7 +100,7 @@ while rodando:
         tempo = pygame.time.get_ticks() - tempo_no_menu
 
         if tempo >= TEMPO_DE_JOGO:
-            # da pra transformar em função
+        
             dados_jogador1[1] += gols_p2
             dados_jogador2[1] += gols_p1
             if gols_p1 > gols_p2:
@@ -233,9 +234,9 @@ while rodando:
 
     elif estado == "mostrando resultados":
         if gols_p1 > gols_p2:
-            resultado = f"Vitoria : {dados_jogador1[0]}"
-        elif gols_p2 > gols_p1:
             resultado = f"Vitoria : {dados_jogador2[0]}"
+        elif gols_p2 > gols_p1:
+            resultado = f"Vitoria : {dados_jogador1[0]}"
         else:
             resultado = "Empate"
 
@@ -246,4 +247,6 @@ while rodando:
             estado = "menu"
         
     pygame.display.update()
+
+print(dados_jogador2)
 pygame.quit()
