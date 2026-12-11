@@ -3,6 +3,7 @@ import colisao
 import menu
 import movimentacao
 import dados
+import desenhar
 
 #tamanho da tela
 LARGURA = 1200
@@ -29,7 +30,7 @@ LARGURA_GOL = 35
 ALTURA_GOL = 130
 GOLS = (pygame.Rect(0, TOPO_CHAO - ALTURA_GOL, LARGURA_GOL, ALTURA_GOL),
         pygame.Rect(LARGURA - LARGURA_GOL, TOPO_CHAO - ALTURA_GOL, LARGURA_GOL, ALTURA_GOL),)
-TEMPO_DE_JOGO = 120 * 1000
+TEMPO_DE_JOGO = 30 * 1000
 raio_bola = 15
 
 
@@ -58,6 +59,7 @@ while rodando:
     if estado == "menu":
         escolha, dados_jogador1, dados_jogador2 = menu.menu(tela)
         if escolha == "Jogar":
+
             #variaveis da partida
 
             # bola
@@ -80,6 +82,7 @@ while rodando:
             #gols
             gols_p1 = 0
             gols_p2 = 0
+            
             inicio_do_jogo = pygame.time.get_ticks()
 
             estado = "partida"
@@ -89,6 +92,7 @@ while rodando:
             rodando = False
 
     elif estado == "partida":
+
 
         tempo = pygame.time.get_ticks() - inicio_do_jogo
 
@@ -105,13 +109,8 @@ while rodando:
             # 
             estado = "mostrando resultados"
             inicio_do_resultado = pygame.time.get_ticks()
-        
-        tempo_restante = max(0, TEMPO_DE_JOGO - tempo)
-        segundos = tempo_restante // 1000
-        minutos = segundos // 60
-        segundos = segundos % 60
-        texto_tempo = fonte.render(f"{minutos:02}:{segundos:02}" , True,PRETO)
-        tela.blit(texto_tempo , texto_tempo.get_rect(center=(LARGURA//2 , 90)))
+
+            desenhar.criar_cronometro(TEMPO_DE_JOGO,tempo,tela)
 
     if estado == "partida":
 
@@ -217,41 +216,32 @@ while rodando:
                         raio_bola, bola_x, bola_y, bola_x_anterior, bola_y_anterior,
                         velocidade_bola_x, velocidade_bola_y, quiques)
         
-    # da para transformar em função:
 
         # desenhar personagens
-     
-        pygame.draw.rect(tela,AZUL_ESCURO, (personagem1_x, personagem1_y, *TAMANHO_PERSONAGENS))
-        pygame.draw.rect(tela,VERMELHO, (personagem2_x, personagem2_y, *TAMANHO_PERSONAGENS))
-        
-
-        # desenhar bola
-        pygame.draw.circle(tela, BRANCO , (bola_x, bola_y) , raio_bola)
-        pygame.draw.circle(tela, PRETO , (bola_x, bola_y) , raio_bola , 2) #contorno
+        desenhar.criar_personagens(personagem1_x, personagem1_y,personagem2_x,
+                                    personagem2_y,TAMANHO_PERSONAGENS ,tela)
+       # desenhar bola
+        desenhar.criar_bola(bola_x, bola_y,raio_bola,tela)
 
         # desenhar placar
-        placar = fonte.render(f"{gols_p2}  -  {gols_p1}", True, PRETO)
-        posicao_placar = ((LARGURA - placar.get_width()) / 2, 40)
-        tela.blit(placar, posicao_placar)
+        desenhar.criar_placar(gols_p2 , gols_p1 , tela)
+
+        desenhar.criar_chao(TOPO_CHAO, ALTURA_DO_CHAO,tela)
         pygame.draw.rect(tela, VERDE, (0, TOPO_CHAO, LARGURA, ALTURA_DO_CHAO))
 
     elif estado == "mostrando resultados":
         if gols_p1 > gols_p2:
-            resultado = f"Vitoria : {dados.carregar_jogador()}"
+            resultado = f"Vitoria : {dados_jogador1[0]}"
         elif gols_p2 > gols_p1:
-            resultado = "Vitoria do jogador 2"
+            resultado = f"Vitoria : {dados_jogador2[0]}"
         else:
             resultado = "Empate"
 
-        texto_resultado = fonte.render(resultado,  True, PRETO)
-        tela.blit(texto_resultado, ((LARGURA - texto_resultado.get_width()) / 2, 
-                                    (ALTURA - texto_resultado.get_height()) / 2))
+        desenhar.imprimir_resultado(resultado)
+
         if pygame.time.get_ticks() - inicio_do_resultado >= 5 * 1000:
             estado = "menu"
         
-        
-    
-    
     pygame.display.update()
 
 pygame.quit()

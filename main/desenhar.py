@@ -22,10 +22,13 @@ def criar_bola(bola_x, bola_y,raio_bola,tela) :
     pygame.draw.circle(tela, BRANCO , (bola_x, bola_y) , raio_bola)
     pygame.draw.circle(tela, PRETO , (bola_x, bola_y) , raio_bola , 2)
 
-def criar_placar(gols_p2,gols_p1,placar, posicao_placar,TOPO_CHAO, ALTURA_DO_CHAO,tela) :
+def criar_placar(gols_p2,gols_p1,tela) :
     placar = fonte.render(f"{gols_p2}  -  {gols_p1}", True, PRETO)
     posicao_placar = ((LARGURA - placar.get_width()) / 2, 40)
     tela.blit(placar, posicao_placar)
+    
+
+def criar_chao(TOPO_CHAO, ALTURA_DO_CHAO,tela) :
     pygame.draw.rect(tela, VERDE, (0, TOPO_CHAO, LARGURA, ALTURA_DO_CHAO))
 
 def criar_cronometro(TEMPO_DE_JOGO,tempo,tela) :
