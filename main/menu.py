@@ -5,38 +5,51 @@ from pathlib import Path
 pasta_dados = Path(__file__).parent / "dados"
 
 def menu(tela):
+
     largura, altura = tela.get_size()
     fonte_titulo = pygame.font.SysFont("arial", 56, bold=True)
     fonte_botao = pygame.font.SysFont("arial", 36)
     fonte_pequena = pygame.font.SysFont("arial", 24)
     relogio = pygame.time.Clock()
-    arquivos = [pasta_dados / "jogador2.csv", pasta_dados / "jogador1.csv"]
+    arquivos = [pasta_dados / "jogador1.csv", pasta_dados / "jogador2.csv"]
     numeros=[2, 1]
     nomes = ["", ""]
+
     cadastros = [dados.carregar_jogadores(arquivo) for arquivo in arquivos]
+
     selecionada = 0
+
+
+    # caixas dos botões
+    
     caixas = [
         pygame.Rect(0, 0, 300, 50),
         pygame.Rect(0, 0, 300, 50),
         pygame.Rect(0, 0, 140, 80),
         pygame.Rect(0, 0, 200, 50),
     ]
+
     caixas[0].center = (largura // 4, 190)
     caixas[1].center = (largura * 3 // 4, 190)
     caixas[2].center = (largura // 2, 340)
     caixas[3].center = (largura // 2, 500)
+
     cores_jogador = [(100, 0, 0), (0, 0, 100)]
+
+
     while True:
         confirmou = False
         for evento in pygame.event.get():
             if evento.type == pygame.QUIT:
                 return "Sair", None, None
+            
             if evento.type == pygame.MOUSEBUTTONDOWN:
                 for i in range(len(caixas)):
                     if caixas[i].collidepoint(evento.pos):
                         selecionada = i
                         if i >= 2:
                             confirmou = True
+                            
             if evento.type == pygame.KEYDOWN:
                 na_caixa_de_nome = selecionada < 2
                 if evento.key in [pygame.K_DOWN, pygame.K_RIGHT, pygame.K_TAB]:
@@ -69,6 +82,9 @@ def menu(tela):
                 return "Jogar", jogadores[0], jogadores[1]
             if selecionada == 3:
                 return "Sair", None, None
+
+
+        #  desenha o menu
         tela.fill((34, 139, 34))
         pygame.draw.rect(tela, (255, 255, 255), (20, 20, largura - 40, altura - 40), 4)
         titulo = fonte_titulo.render("FUTEBOL GEOMÉTRICO", True, (255, 215, 0))
@@ -89,6 +105,7 @@ def menu(tela):
             if texto_nome == "":
                 texto_nome = "Digite o nome"
                 cor_texto = (170, 170, 170)
+            
             texto = fonte_pequena.render(texto_nome, True, cor_texto)
             tela.blit(texto, texto.get_rect(center=caixa.center))
             corpo = pygame.Rect(0, 0, 60, 120)
