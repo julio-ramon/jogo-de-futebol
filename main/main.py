@@ -4,6 +4,9 @@ import menu
 import movimentacao
 import dados
 import desenhar
+from pathlib import Path
+
+pasta_dados = Path(__file__).parent / "dados"
 
 #tamanho da tela
 LARGURA = 1200
@@ -103,8 +106,8 @@ while rodando:
                 dados_jogador2[2] += 1
             elif gols_p2 > gols_p1:
                 dados_jogador1[2] += 1
-            dados.salvar_jogador("jogador1.csv", *dados_jogador1)
-            dados.salvar_jogador("jogador2.csv", *dados_jogador2)
+            dados.salvar_jogador(pasta_dados/"jogador1.csv", *dados_jogador1)
+            dados.salvar_jogador(pasta_dados/"jogador2.csv", *dados_jogador2)
             # 
             estado = "mostrando resultados"
             inicio_do_resultado = pygame.time.get_ticks()

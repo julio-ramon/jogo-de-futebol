@@ -1,12 +1,16 @@
 import pygame
 import dados
+from pathlib import Path
+
+pasta_dados = Path(__file__).parent / "dados"
+
 def menu(tela):
     largura, altura = tela.get_size()
     fonte_titulo = pygame.font.SysFont("arial", 56, bold=True)
     fonte_botao = pygame.font.SysFont("arial", 36)
     fonte_pequena = pygame.font.SysFont("arial", 24)
     relogio = pygame.time.Clock()
-    arquivos = ["jogador1.csv", "jogador2.csv"]
+    arquivos = [pasta_dados / "jogador1.csv", pasta_dados / "jogador2.csv"]
     nomes = ["", ""]
     cadastros = [dados.carregar_jogadores(arquivo) for arquivo in arquivos]
     selecionada = 0
