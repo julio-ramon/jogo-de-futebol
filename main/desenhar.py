@@ -9,7 +9,8 @@ VERMELHO = (100,0,0)
 
 LARGURA = 1200
 ALTURA = 700
- #fonte
+#fonte
+pygame.init()
 fonte = pygame.font.SysFont("Arial",36)
 
 
