@@ -10,7 +10,8 @@ def menu(tela):
     fonte_botao = pygame.font.SysFont("arial", 36)
     fonte_pequena = pygame.font.SysFont("arial", 24)
     relogio = pygame.time.Clock()
-    arquivos = [pasta_dados / "jogador1.csv", pasta_dados / "jogador2.csv"]
+    arquivos = [pasta_dados / "jogador2.csv", pasta_dados / "jogador1.csv"]
+    numeros=[2, 1]
     nomes = ["", ""]
     cadastros = [dados.carregar_jogadores(arquivo) for arquivo in arquivos]
     selecionada = 0
@@ -24,7 +25,7 @@ def menu(tela):
     caixas[1].center = (largura * 3 // 4, 190)
     caixas[2].center = (largura // 2, 340)
     caixas[3].center = (largura // 2, 500)
-    cores_jogador = [(220, 40, 60), (40, 70, 220)]
+    cores_jogador = [(100, 0, 0), (0, 0, 100)]
     while True:
         confirmou = False
         for evento in pygame.event.get():
@@ -62,7 +63,7 @@ def menu(tela):
                 for i in range(2):
                     nome = nomes[i].strip()
                     if nome == "":
-                        nome = "Jogador " + str(i + 1)
+                        nome = "Jogador " + str(numeros[i])
                     nome, gols, vitorias = dados.carregar_jogador(arquivos[i], nome)
                     jogadores.append([nome, gols, vitorias])
                 return "Jogar", jogadores[0], jogadores[1]
@@ -74,7 +75,7 @@ def menu(tela):
         tela.blit(titulo, titulo.get_rect(center=(largura // 2, 80)))
         for i in range(2):
             caixa = caixas[i]
-            rotulo = fonte_pequena.render("Jogador " + str(i + 1), True, (255, 255, 255))
+            rotulo = fonte_pequena.render("Jogador " + str(numeros[i]), True, (255, 255, 255))
             tela.blit(rotulo, rotulo.get_rect(center=(caixa.centerx, 140)))
             if i == selecionada:
                 pygame.draw.rect(tela, (255, 215, 0), caixa, border_radius=10)
@@ -92,7 +93,7 @@ def menu(tela):
             tela.blit(texto, texto.get_rect(center=caixa.center))
             corpo = pygame.Rect(0, 0, 60, 120)
             corpo.center = (caixa.centerx, 340)
-            pygame.draw.rect(tela, cores_jogador[i], corpo, 5)
+            pygame.draw.rect(tela, cores_jogador[i], corpo)
 
             cadastro = cadastros[i].get(nomes[i].strip().casefold())
             if cadastro is None:
@@ -123,11 +124,4 @@ def menu(tela):
         tela.blit(ajuda, ajuda.get_rect(center=(largura // 2, 560)))
         pygame.display.flip()
         relogio.tick(60)
-if __name__ == "__main__":
-    pygame.init()
-    tela = pygame.display.set_mode((800, 600))
-    pygame.display.set_caption("Futebol Geometrico")
-    escolha, jogador1, jogador2 = menu(tela)
-    print(escolha, jogador1, jogador2)
-    pygame.quit()
-    #igrnore this
+

@@ -36,7 +36,9 @@ def bola(x1, y1, x2, y2, tamanho, raio,
         
     personagem1 = pygame.Rect(x1, y1, *tamanho)
     personagem2 = pygame.Rect(x2, y2, *tamanho)
+
     trajetoria_bola = (bx_anterior, by_anterior), (bx, by)
+
     area_colisao1 = personagem1.inflate(raio * 2, raio * 2)
     area_colisao2 = personagem2.inflate(raio * 2, raio * 2)
 
@@ -60,6 +62,7 @@ def bola_chao(by,raio,TOPO_CHAO, quiques, velocidade_bola_y):
                 velocidade_bola_y = -velocidade_bola_y * 0.67
                 quiques -= 1
         return velocidade_bola_y , quiques , by
+
 def paredes(x1, y1, x2, y2, x1_anterior, x2_anterior,
                     tamanho, raio, bx, by, velocidade_x, velocidade_y,
                     largura_tela, altura_tela):

@@ -38,6 +38,7 @@ TEMPO_DE_JOGO = 20 * 1000
 RAIO_BOLA= 15
 
 # variaveis de inicialização
+
 pygame.init() 
 tela = pygame.display.set_mode((LARGURA , ALTURA))
 pygame.display.set_caption("Futebol Geometrico")
@@ -61,6 +62,7 @@ while rodando:
             rodando = False
     
     if estado == "menu":
+
         escolha, dados_jogador1, dados_jogador2 = menu.menu(tela)
         if escolha == "Jogar":
 
