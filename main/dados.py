@@ -28,14 +28,15 @@ def carregar_jogador(arquivo, nome):
 
 
 def carregar_jogadores(arquivo):
-    return _ler_jogadores(arquivo)
+    return ler_jogadores(arquivo)
 
 
 def salvar_jogador(arquivo, nome, gols, vitorias):
     nome = nome.strip()
-    jogadores = _ler_jogadores(arquivo)
+    jogadores = ler_jogadores(arquivo)
     jogadores[nome.casefold()] = (nome, gols, vitorias)
 
     with open(arquivo, "w", encoding="utf-8") as arq:
         for nome_salvo, gols_salvos, vitorias_salvas in jogadores.values():
             arq.write(f"{nome_salvo},{gols_salvos},{vitorias_salvas}\n")
+

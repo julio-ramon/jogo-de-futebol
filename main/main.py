@@ -30,7 +30,7 @@ LARGURA_GOL = 35
 ALTURA_GOL = 130
 GOLS = (pygame.Rect(0, TOPO_CHAO - ALTURA_GOL, LARGURA_GOL, ALTURA_GOL),
 pygame.Rect(LARGURA - LARGURA_GOL, TOPO_CHAO - ALTURA_GOL, LARGURA_GOL, ALTURA_GOL),)
-TEMPO_DE_JOGO = 30 * 1000
+TEMPO_DE_JOGO = 50 * 1000
 RAIO_BOLA= 15
 
 # variaveis de inicialização
@@ -108,6 +108,7 @@ while rodando:
             # 
             estado = "mostrando resultados"
             inicio_do_resultado = pygame.time.get_ticks()
+
         else:
 
             #salva as posições antes do movimento   
@@ -135,16 +136,16 @@ while rodando:
             velocidade_bola_x *= 0.98
 
             # colisão da bola com o chao
-            velocidade_bola_y , quiques , bola_y = colisao.bola_chao(bola_y, raio_bola, 
+            velocidade_bola_y , quiques , bola_y = colisao.bola_chao(bola_y, RAIO_BOLA, 
                                 TOPO_CHAO, quiques, velocidade_bola_y)
 
             # colisão da bola com as traves
             (bola_x, bola_y, velocidade_bola_x, velocidade_bola_y) = colisao.traves(
                 GOLS, bola_x, bola_y, bola_x_anterior, bola_y_anterior,
-                velocidade_bola_x, velocidade_bola_y, raio_bola, tela)
+                velocidade_bola_x, velocidade_bola_y, RAIO_BOLA, tela)
 
             # verifica se o gol foi marcado
-            gol_marcado = colisao.gol_marcado(bola_x, bola_y, raio_bola, GOLS)
+            gol_marcado = colisao.gol_marcado(bola_x, bola_y, RAIO_BOLA, GOLS)
             if gol_marcado[0]:
                 if gol_marcado[1] == "gol do jogador 1":
                     gols_p1 += 1
@@ -197,7 +198,7 @@ while rodando:
             (personagem1_x, personagem2_x, bola_x, bola_y,
             velocidade_bola_x, velocidade_bola_y) = colisao.paredes(
                 personagem1_x, personagem1_y, personagem2_x, personagem2_y,
-                x1_anterior, x2_anterior, TAMANHO_PERSONAGENS, raio_bola,
+                x1_anterior, x2_anterior, TAMANHO_PERSONAGENS, RAIO_BOLA,
                 bola_x, bola_y, velocidade_bola_x, velocidade_bola_y, LARGURA, ALTURA)
             
             # colisão lateral dos personagens
@@ -208,7 +209,7 @@ while rodando:
             # colisão dos personagens com a bola
             velocidade_bola_x, velocidade_bola_y,quiques = colisao.bola(personagem1_x,personagem1_y,
                             personagem2_x, personagem2_y, TAMANHO_PERSONAGENS,
-                            raio_bola, bola_x, bola_y, bola_x_anterior, bola_y_anterior,
+                            RAIO_BOLA, bola_x, bola_y, bola_x_anterior, bola_y_anterior,
                             velocidade_bola_x, velocidade_bola_y, quiques)
             
             
@@ -216,7 +217,7 @@ while rodando:
             desenhar.criar_personagens(personagem1_x, personagem1_y,personagem2_x,
                                         personagem2_y,TAMANHO_PERSONAGENS ,tela)
             # desenhar bola
-            desenhar.criar_bola(bola_x, bola_y,raio_bola,tela)
+            desenhar.criar_bola(bola_x, bola_y,RAIO_BOLA,tela)
 
             # desenhar placar
             desenhar.criar_placar(gols_p2 , gols_p1 , tela)
