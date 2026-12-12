@@ -138,7 +138,7 @@ while rodando:
             movimento2_x = movimentacao.movimento_p2(teclas, VELOCIDADE_MOVIMENTO)
             personagem2_x += movimento2_x
 
-            # bola
+            #gravidade bola e sua movimentação 
             bola_y += velocidade_bola_y
             velocidade_bola_y += GRAVIDADE
             bola_x += velocidade_bola_x
@@ -219,7 +219,7 @@ while rodando:
             velocidade_bola_x, velocidade_bola_y,quiques = colisao.bola(personagem1_x,personagem1_y,
                             personagem2_x, personagem2_y, TAMANHO_PERSONAGENS,
                             RAIO_BOLA, bola_x, bola_y, bola_x_anterior, bola_y_anterior,
-                            velocidade_bola_x, velocidade_bola_y, quiques)
+                            velocidade_bola_x, velocidade_bola_y, quiques,teclas)
             
             
             # desenhar personagens

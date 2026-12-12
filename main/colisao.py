@@ -32,7 +32,7 @@ def personagens_topo(x1, y1, x2, y2, y1_anterior, y2_anterior, tamanho_personage
     return y1, y2
 
 def bola(x1, y1, x2, y2, tamanho, raio,
-        bx, by, bx_anterior, by_anterior, velocidade_x, velocidade_y,quiques ):
+        bx, by, bx_anterior, by_anterior, velocidade_x, velocidade_y,quiques, teclas):
         
     personagem1 = pygame.Rect(x1, y1, *tamanho)
     personagem2 = pygame.Rect(x2, y2, *tamanho)
@@ -44,13 +44,23 @@ def bola(x1, y1, x2, y2, tamanho, raio,
 
     if area_colisao1.clipline(*trajetoria_bola):
         if bx_anterior < personagem1.centerx:
+            if teclas[pygame.K_DOWN]:
+                return -10, 0 ,0
             return -10, -9.3, 3
-    
+        
+        if teclas[pygame.K_DOWN]:
+            return 10, 0,0
+        
         return 10, -9.3, 3
 
     if area_colisao2.clipline(*trajetoria_bola):
         if bx_anterior < personagem2.centerx:
+            if teclas[pygame.K_s]:
+                return -10,0,0
             return -10, -9.3, 3
+        
+        if teclas[pygame.K_s]:
+            return 10,0,0
         return 10, -9.3, 3
 
     return velocidade_x, velocidade_y, quiques 
