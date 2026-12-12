@@ -239,9 +239,9 @@ while rodando:
 
     elif estado == "mostrando resultados":
         if gols_p1 > gols_p2:
-            resultado = f"Vitoria : {dados_jogador2[0]}"
-        elif gols_p2 > gols_p1:
             resultado = f"Vitoria : {dados_jogador1[0]}"
+        elif gols_p2 > gols_p1:
+            resultado = f"Vitoria : {dados_jogador2[0]}"
         else:
             resultado = "Empate"
 
