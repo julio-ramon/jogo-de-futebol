@@ -10,10 +10,12 @@ from pathlib import Path
 pasta_dados = Path(__file__).parent / "dados"
 
 #tamanho da tela
+
 LARGURA = 1200
 ALTURA = 700
 
 #cores 
+
 BRANCO = (255 ,255 ,255)
 AZUL_ESCURO = (0, 0 ,100)
 AZUL = (100, 149, 237)
@@ -64,6 +66,7 @@ while rodando:
     if estado == "menu":
 
         escolha, dados_jogador1, dados_jogador2 = menu.menu(tela)
+        
         if escolha == "Jogar":
 
             #variaveis da partida
@@ -103,12 +106,12 @@ while rodando:
 
         if tempo >= TEMPO_DE_JOGO:
         
-            dados_jogador1[1] += gols_p2
-            dados_jogador2[1] += gols_p1
+            dados_jogador1[1] += gols_p1
+            dados_jogador2[1] += gols_p2
             if gols_p1 > gols_p2:
-                dados_jogador2[2] += 1
-            elif gols_p2 > gols_p1:
                 dados_jogador1[2] += 1
+            elif gols_p2 > gols_p1:
+                dados_jogador2[2] += 1
             dados.salvar_jogador(pasta_dados/"jogador1.csv", *dados_jogador1)
             dados.salvar_jogador(pasta_dados/"jogador2.csv", *dados_jogador2)
             # 
@@ -162,7 +165,7 @@ while rodando:
                 velocidade_bola_x, velocidade_bola_y = 0, 1.3
                 personagem1_x , personagem1_y = LARGURA - 10 - TAMANHO_PERSONAGENS[0] , CHAO
                 personagem2_x , personagem2_y = 10 , CHAO
-                quiques = 2
+                quiques = 2  
 
             # Gravidade jogador 1 
             personagem1_y += velocidade1_y

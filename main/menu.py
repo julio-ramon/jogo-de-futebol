@@ -56,15 +56,13 @@ def menu(tela):
                     selecionada = (selecionada + 1) % 4
                 elif evento.key in [pygame.K_UP, pygame.K_LEFT]:
                     selecionada = (selecionada - 1) % 4
-                elif not na_caixa_de_nome and evento.key in [pygame.K_s, pygame.K_d]:
-                    selecionada = (selecionada + 1) % 4
-                elif not na_caixa_de_nome and evento.key in [pygame.K_w, pygame.K_a]:
-                    selecionada = (selecionada - 1) % 4
+
                 elif evento.key == pygame.K_RETURN:
                     if na_caixa_de_nome:
                         selecionada += 1
                     else:
                         confirmou = True
+                        
                 elif na_caixa_de_nome:
                     if evento.key == pygame.K_BACKSPACE:
                         nomes[selecionada] = nomes[selecionada][:-1]
@@ -84,7 +82,7 @@ def menu(tela):
                 return "Sair", None, None
 
 
-        #  desenha o menu
+        # desenha o menu
         tela.fill((34, 139, 34))
         pygame.draw.rect(tela, (255, 255, 255), (20, 20, largura - 40, altura - 40), 4)
         titulo = fonte_titulo.render("FUTEBOL GEOMÉTRICO", True, (255, 215, 0))
