@@ -221,6 +221,11 @@ while rodando:
                             RAIO_BOLA, bola_x, bola_y, bola_x_anterior, bola_y_anterior,
                             velocidade_bola_x, velocidade_bola_y, quiques,teclas)
             
+            # desenhar arquibancada
+            desenhar.desenhar_arquibancada(tela)
+
+            # desenhar traves
+            desenhar.desenhar_traves(GOLS,tela)
             
             # desenhar personagens
             desenhar.criar_personagens(personagem1_x, personagem1_y,personagem2_x,
@@ -234,8 +239,11 @@ while rodando:
             # desenhar cronometro
             desenhar.criar_cronometro(TEMPO_DE_JOGO,tempo,tela)
 
+            # desenhar chão
             desenhar.criar_chao(TOPO_CHAO, ALTURA_DO_CHAO,tela)
-            pygame.draw.rect(tela, VERDE, (0, TOPO_CHAO, LARGURA, ALTURA_DO_CHAO))
+
+
+           
 
     elif estado == "mostrando resultados":
         if gols_p1 > gols_p2:

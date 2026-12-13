@@ -122,16 +122,6 @@ def traves(gols, bx, by, bx_anterior, by_anterior,
         gol_esquerdo.left, gol_esquerdo.top, gol_esquerdo.width, espessura)
     travessao_direito = pygame.Rect(
         gol_direito.left, gol_direito.top, gol_direito.width, espessura)
-    frente_esquerda = pygame.Rect(
-        gol_esquerdo.right, gol_esquerdo.top, espessura, gol_esquerdo.height)
-    frente_direita = pygame.Rect(
-        gol_direito.left - espessura, gol_direito.top,
-        espessura, gol_direito.height)
-
-    pygame.draw.rect(tela, (255, 255, 255), travessao_esquerdo)
-    pygame.draw.rect(tela, (255, 255, 255), travessao_direito)
-    pygame.draw.rect(tela, (255, 255, 255), frente_esquerda)
-    pygame.draw.rect(tela, (255, 255, 255), frente_direita)
 
     bola = pygame.Rect(bx - raio, by - raio, raio * 2, raio * 2)
 
