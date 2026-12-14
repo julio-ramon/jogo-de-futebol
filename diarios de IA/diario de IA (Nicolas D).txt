@@ -12,5 +12,5 @@
     Perguntei o porque do meu vscode nao estar dando commit.
 6/12
 .   Perguntei a IA como poderia fazer um input com o python para aparecer na tela,
-    e tambem perguntei como poderia fazer pra qaundo uma pessoa digitasse um mesmo nome estivesse
+    e tambem perguntei como poderia fazer pra quando uma pessoa digitasse um mesmo nome estivesse
     com seu progresso la salvo. E tambem pedi ajuda com o CSV.
