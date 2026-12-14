@@ -11,6 +11,7 @@
     das setas. Perguntei se tinha como botar as palvras exatamente no centro dos botoes.
     Perguntei o porque do meu vscode nao estar dando commit.
 6/12
-.   Perguntei a IA como poderia fazer um input com o python para aparecer na tela,
-    e tambem perguntei como poderia fazer pra quando uma pessoa digitasse um mesmo nome estivesse
+.   Perguntei a IA como poderia fazer um input com o python para aparecer na tela, ela me explicou sobre a funçao
+    unicode que capta exatamente a tecla que o usuario digita e fiz com que imprimisse na tela, e tambem perguntei 
+    como poderia fazer pra quando uma pessoa digitasse um mesmo nome estivesse
     com seu progresso la salvo. E tambem pedi ajuda com o CSV.
