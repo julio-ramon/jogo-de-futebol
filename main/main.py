@@ -96,19 +96,20 @@ while rodando:
             
             tempo_no_menu = pygame.time.get_ticks()
 
+            sons.tocar_musica()
+
             estado = "partida"
 
         elif escolha == "Sair":
 
             rodando = False
 
-        sons.parar_musica_musica()
-
     elif estado == "partida":
 
         tempo = pygame.time.get_ticks() - tempo_no_menu
 
         if tempo >= TEMPO_DE_JOGO:
+            sons.parar_musica()
         
             dados_jogador1[1] += gols_p1
             dados_jogador2[1] += gols_p2
@@ -164,6 +165,8 @@ while rodando:
                     gols_p1 += 1
                 else:
                     gols_p2 += 1
+
+                # reinicia as posições depois do gol
                 bola_x, bola_y = LARGURA / 2, ALTURA / 2
                 bola_x_anterior, bola_y_anterior = bola_x, bola_y
                 velocidade_bola_x, velocidade_bola_y = 0, 1.3
@@ -247,9 +250,6 @@ while rodando:
             desenhar.criar_chao(TOPO_CHAO, ALTURA_DO_CHAO,tela)
 
 
-            sons.tocar_musica()
-           
-
     elif estado == "mostrando resultados":
         if gols_p1 > gols_p2:
             resultado = f"Vitoria : {dados_jogador1[0]}"
@@ -266,5 +266,4 @@ while rodando:
         
     pygame.display.update()
 
-print(dados_jogador2)
 pygame.quit()

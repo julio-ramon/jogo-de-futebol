@@ -26,3 +26,7 @@ se essa linha está dentro da area de colisão dos personagen com a bola
 .perguntei a IA como utilizar assets e sons no pygame, descobri
 que utilizo image.loud passo o caminho usando path, uso convert_alpha para
 deixar em png e depois coloco com tela.blit
+
+.Pedi ajuda pra consertar o Git. Tinha um cherry-pick travado com conflito nos CSVs.
+ Cancelei ele, puxei os commits do meu amigo e mantive os CSVs dele.
+  No fim, o Git ficou funcionando.
