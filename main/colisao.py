@@ -106,9 +106,11 @@ def gol_marcado(bx, by, raio, gols):
     gol_direito = gols[1].inflate(-10,-10)
 
     if bola.colliderect(gol_direito):
-            return (True , "gol do jogador 1")
+            # Jogador 2 marca ao colocar a bola no gol defendido pelo Jogador 1.
+            return (True , "gol do jogador 2")
     if bola.colliderect(gol_esquerdo):
-            return (True ,"gol do jogador 2")
+            # Jogador 1 marca ao colocar a bola no gol defendido pelo Jogador 2.
+            return (True ,"gol do jogador 1")
 
     return False, None
 

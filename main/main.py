@@ -67,7 +67,7 @@ while rodando:
     
     if estado == "menu":
 
-        escolha, dados_jogador2, dados_jogador1 = menu.menu(tela)
+        escolha, dados_jogador1, dados_jogador2 = menu.menu(tela)
         
         if escolha == "Jogar":
 
