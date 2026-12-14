@@ -77,8 +77,6 @@ def menu(tela):
                         nome = "Jogador " + str(numeros[i])
                     nome, gols, vitorias = dados.carregar_jogador(arquivos[i], nome)
                     jogadores.append([nome, gols, vitorias])
-                # A ordem visual é Jogador 2 à esquerda e Jogador 1 à direita,
-                # mas main.py recebe primeiro os dados do Jogador 1.
                 return "Jogar", jogadores[1], jogadores[0]
             if selecionada == 3:
                 return "Sair", None, None
