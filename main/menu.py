@@ -11,8 +11,8 @@ def menu(tela):
     fonte_botao = pygame.font.SysFont("arial", 36)
     fonte_pequena = pygame.font.SysFont("arial", 24)
     relogio = pygame.time.Clock()
-    arquivos = [pasta_dados / "jogador1.csv", pasta_dados / "jogador2.csv"]
-    numeros=[2, 1]
+    arquivos = [pasta_dados / "jogador2.csv", pasta_dados / "jogador1.csv"]
+    numeros = [2, 1]
     nomes = ["", ""]
 
     cadastros = [dados.carregar_jogadores(arquivo) for arquivo in arquivos]
@@ -77,7 +77,9 @@ def menu(tela):
                         nome = "Jogador " + str(numeros[i])
                     nome, gols, vitorias = dados.carregar_jogador(arquivos[i], nome)
                     jogadores.append([nome, gols, vitorias])
-                return "Jogar", jogadores[0], jogadores[1]
+                # A ordem visual é Jogador 2 à esquerda e Jogador 1 à direita,
+                # mas main.py recebe primeiro os dados do Jogador 1.
+                return "Jogar", jogadores[1], jogadores[0]
             if selecionada == 3:
                 return "Sair", None, None
 

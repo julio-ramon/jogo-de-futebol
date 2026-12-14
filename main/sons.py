@@ -10,3 +10,5 @@ def tocar_musica():
 def parar_musica():
     pygame.mixer.music.stop()
 
+# def som_gol():
+#     som_gol = pygame.mixer.Sound()

@@ -1,4 +1,5 @@
-def ler_jogadores(arquivo):
+
+def carregar_jogadores(arquivo):
     jogadores = {}
     try:
         with open(arquivo, "r", encoding="utf-8") as arq:
@@ -21,19 +22,15 @@ def ler_jogadores(arquivo):
 
 def carregar_jogador(arquivo, nome):
     nome = nome.strip()
-    jogador = ler_jogadores(arquivo).get(nome.casefold())
+    jogador = carregar_jogadores(arquivo).get(nome.casefold())
     if jogador is None:
         return nome, 0, 0
     return jogador
 
 
-def carregar_jogadores(arquivo):
-    return ler_jogadores(arquivo)
-
-
 def salvar_jogador(arquivo, nome, gols, vitorias):
     nome = nome.strip()
-    jogadores = ler_jogadores(arquivo)
+    jogadores = carregar_jogadores(arquivo)
     jogadores[nome.casefold()] = (nome, gols, vitorias)
 
     with open(arquivo, "w", encoding="utf-8") as arq:
