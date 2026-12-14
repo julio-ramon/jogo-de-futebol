@@ -37,7 +37,7 @@ LARGURA_GOL = 35
 ALTURA_GOL = 130
 GOLS = (pygame.Rect(0, TOPO_CHAO - ALTURA_GOL, LARGURA_GOL, ALTURA_GOL),
 pygame.Rect(LARGURA - LARGURA_GOL, TOPO_CHAO - ALTURA_GOL, LARGURA_GOL, ALTURA_GOL),)
-TEMPO_DE_JOGO = 120 * 1000
+TEMPO_DE_JOGO = 20 * 1000
 RAIO_BOLA= 15
 
 # variaveis de inicialização
@@ -67,7 +67,7 @@ while rodando:
     
     if estado == "menu":
 
-        escolha, dados_jogador1, dados_jogador2 = menu.menu(tela)
+        escolha, dados_jogador2, dados_jogador1 = menu.menu(tela)
         
         if escolha == "Jogar":
 
