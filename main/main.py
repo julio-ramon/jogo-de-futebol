@@ -4,6 +4,7 @@ import menu
 import movimentacao
 import dados
 import desenhar
+import sons
 
 from pathlib import Path
 
@@ -36,11 +37,12 @@ LARGURA_GOL = 35
 ALTURA_GOL = 130
 GOLS = (pygame.Rect(0, TOPO_CHAO - ALTURA_GOL, LARGURA_GOL, ALTURA_GOL),
 pygame.Rect(LARGURA - LARGURA_GOL, TOPO_CHAO - ALTURA_GOL, LARGURA_GOL, ALTURA_GOL),)
-TEMPO_DE_JOGO = 60 * 1000
+TEMPO_DE_JOGO = 120 * 1000
 RAIO_BOLA= 15
 
 # variaveis de inicialização
 
+pygame.mixer.init()
 pygame.init() 
 tela = pygame.display.set_mode((LARGURA , ALTURA))
 pygame.display.set_caption("Futebol Geometrico")
@@ -99,6 +101,8 @@ while rodando:
         elif escolha == "Sair":
 
             rodando = False
+
+        sons.parar_musica_musica()
 
     elif estado == "partida":
 
@@ -243,6 +247,7 @@ while rodando:
             desenhar.criar_chao(TOPO_CHAO, ALTURA_DO_CHAO,tela)
 
 
+            sons.tocar_musica()
            
 
     elif estado == "mostrando resultados":

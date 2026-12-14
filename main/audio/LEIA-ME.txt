@@ -1,0 +1,11 @@
+Arquivos de áudio usados no projeto
+
+musica_partida.ogg
+- "levelmusicloop-tigrun.ogg", por qubodup.
+- Licença CC0 (atribuição opcional).
+- https://opengameart.org/content/two-simple-game-music-loops
+
+som_gol.ogg
+- "Well Done CCBY3.ogg", por qubodup.
+- Licença CC0 desde 2024-10-05 (atribuição opcional).
+- https://opengameart.org/content/well-done

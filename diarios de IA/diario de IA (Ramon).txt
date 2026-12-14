@@ -21,3 +21,8 @@ se essa linha está dentro da area de colisão dos personagen com a bola
 
 11/12
 .usei IA para criar o readme do projeto
+
+13/12
+.perguntei a IA como utilizar assets e sons no pygame, descobri
+que utilizo image.loud passo o caminho usando path, uso convert_alpha para
+deixar em png e depois coloco com tela.blit
